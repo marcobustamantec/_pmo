@@ -61,8 +61,12 @@ proyecto:
       descripcion: Mejoras detectadas en la fase de piloto y correcciones de errores
       tareas:
         - wb: Perfil de usuario interno (Permisos para funcionarios idiem)
-          tamaño: S
-          asignado: [OS]
+          detalle: |
+            - Anclaje a perfil de usuario interno idiem
+            - Permisos de acceso a todos los clientes de idiem
+            - Cambio en la fuente de datos de clientes para filtrar por los que tienen datos en servicios ejecutados
+          tamaño:
+          asignado: []
           incertidumbre: baja
           estado: backlog
           avance: 0
@@ -75,8 +79,9 @@ proyecto:
             - Descarga de boletas SOL
             - Reset de filtros
             - Ordenamiento de filas segun columnas
-          tamaño: XS
-          asignado: [OS]
+            - Búsqueda que soporte tildes y ñ
+          tamaño:
+          asignado: []
           incertidumbre: baja
           estado: backlog
           avance: 0
@@ -88,8 +93,8 @@ proyecto:
             - KPI's de "Servicios completados"
             - Integración de cambios LIMS de datos SOL Proyectos
             - Integración de cambios LIMS de datos SOL muestras
-          tamaño: M
-          asignado: [OS]
+          tamaño:
+          asignado: []
           incertidumbre: alta
           estado: backlog
           avance: 0
@@ -98,8 +103,8 @@ proyecto:
           detalle: |
             - Autorización de resultados de ensayo (Divisiones)
             - Implementación flujo de autorización de resultados de ensayo
-          tamaño: S
-          asignado: [OS]
+          tamaño:
+          asignado: [IV]
           incertidumbre: alta
           estado: backlog
           avance: 0
@@ -116,50 +121,67 @@ proyecto:
 
         - wb: Módulo Resultados hormigones (Muestreo y Ensayos)
           tamaño: M
-          asignado: [OS]
+          asignado: [DG]
           incertidumbre: baja
           estado: finalizado
           avance: 1
 
-        - wb: Libro de obras
-          tamaño: S
-          asignado: [DG, NS]
+        - wb: Pantalla de visualización de resultados por obra
+          tamaño: M
+          asignado: []
           incertidumbre: media
           estado: backlog
           avance: 0
 
-        - wb: Módulo de Administración FTP / Integración
+        - wb: Libro de obras
           tamaño: S
-          asignado: [DG, NS]
+          asignado: []
+          incertidumbre: baja
+          estado: backlog
+          avance: 0
+
+        - wb: Módulo de Administración FTP / Integración
+          detalle: |
+            - Backend (ok)
+            - Integración con FTP para la entrega de resultados a clientes
+          tamaño: S
+          asignado: [DG]
           incertidumbre: baja
           estado: wip
           avance: 0.5
 
         - wb: Análisis y tendencias (UX/UI)
           tamaño: M
-          asignado: [OS, NS]
+          asignado: [OS]
           incertidumbre: media
           estado: finalizado
           avance: 1
 
         - wb: Análisis y tendencias (Refactorización Consolidate Data)
           tamaño: M
-          asignado: [NS]
+          asignado: []
           incertidumbre: media
           estado: backlog
           avance: 0
 
         - wb: Email de alertas clientes
           tamaño: M
-          asignado: [DG, NS]
+          asignado: []
           incertidumbre: media
           estado: backlog
           avance: 0
 
         - wb: Migración alertas operacionales internas Hormigones
           tamaño: M
-          asignado: [DG, NS]
+          asignado: []
           incertidumbre: media
+          estado: backlog
+          avance: 0
+
+        - wb: Nuevos modelo de reportes de Analisis y Tendencias
+          tamaño:
+          asignado: []
+          incertidumbre: alta
           estado: backlog
           avance: 0
 

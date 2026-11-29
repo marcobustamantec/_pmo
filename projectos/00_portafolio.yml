@@ -1,0 +1,17 @@
+# 00_portafolio.yml — Datos generales del portafolio (portada, cierre y calendario)
+# Aquí va SOLO lo que no se puede calcular. Avance, esfuerzo, capacidad, riesgos, etc.
+# salen de las carpetas de proyecto. Ubicación: raíz, junto a las carpetas de proyecto.
+
+nombre: "Portafolio de proyectos PTI"
+responsable: "Marco Bustamante"
+contacto: ""
+
+fecha_reporte: "" # dd/mm/aaaa — vacío = hoy
+fecha_corte: "" # dd/mm/aaaa — vacío = fecha_reporte. Base de desviación y capacidad
+
+# Opcionales
+pie_de_pagina: "PTI | Seguimiento del portafolio de proyectos"
+feriados: [] # dd/mm/aaaa; se descuentan de los días hábiles (capacidad y desviación)
+# feriados:
+#   - 25/12/2026
+#   - 01/01/2027

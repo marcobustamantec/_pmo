@@ -1,0 +1,48 @@
+# 02_equipo.yml — Equipo del proyecto
+# Las iniciales deben coincidir con "asignado" de 03_milestones.yml.
+# Alimenta: "Recursos asignados", "Capacidad vs. demanda" y "carga por persona".
+#
+# Se calculan solos: tareas por persona, dedicación total entre proyectos,
+# sobreasignación, tareas sin responsable y concentración de carga.
+
+recursos:
+  - {
+      iniciales: NS,
+      nombre: "Nicole Sepúlveda",
+      rol: "Líder Célula Clientes",
+      dedicacion_proyecto_pct: 75,
+    }
+  - {
+      iniciales: DG,
+      nombre: "Diego González",
+      rol: "Célula Clientes",
+      dedicacion_proyecto_pct: 100,
+    }
+  - {
+      iniciales: OS,
+      nombre: "Óscar Soza",
+      rol: "Célula Clientes",
+      dedicacion_proyecto_pct: 100,
+    }
+  - {
+      iniciales: EM,
+      nombre: "Elías Meza",
+      rol: "Líder Integraciones",
+      dedicacion_proyecto_pct: 10,
+    }
+  - {
+      iniciales: JP,
+      nombre: "Javier Placencia",
+      rol: "Célula Integraciones",
+      dedicacion_proyecto_pct: 10,
+    }
+  - {
+      iniciales: IV,
+      nombre: "Ignacio Vergara",
+      rol: "LIMS",
+      dedicacion_proyecto_pct: 10,
+    }
+
+# Opcional: solo notas manuales (las alertas calculadas se agregan solas)
+# alertas:
+#   - "Texto libre"
