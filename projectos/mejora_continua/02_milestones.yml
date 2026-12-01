@@ -1,0 +1,321 @@
+# 02_milestones.yml — Hitos y tareas (fuente de verdad del avance)
+# Alimenta: alcance, qué está / qué no está, puntos, avance %, dificultad, carga por persona
+# y, con las fechas de los hitos, fin estimado, desviación y capacidad.
+#
+# Por hito:   hito, descripcion, fecha_comprometida (dd/mm/aaaa)
+# Por tarea:  wb, detalle (opcional), tamaño (XS|S|M|L|XL|XXL; vacío = sin estimar),
+#             asignado (iniciales de 02_equipo.yml), incertidumbre (baja|media|alta),
+#             estado (finalizado|wip|pausado|backlog),
+#             avance (0 a 1; si falta, generar_reporte.py asume 1 en finalizado y 0 en el resto)
+# Equivalencias tamaño → puntos/días: constantes PUNTOS y DIAS de generar_reporte.py.
+
+proyecto:
+  nombre: Mejora Continua
+  entregas:
+    - hito: Idiem Auth
+      tareas:
+        - wb: Autenticación IntraDTI
+          tamaño: M
+          recursos:
+            - perfil:
+              dedicación:
+              asignado:
+          incertidumbre: baja
+          estado:
+          avance:
+
+    - hito: Despliegue productivo Sensores
+      tareas:
+        - wb: Backend nube
+          tamaño: M
+          recursos:
+            - perfil:
+              dedicación:
+              asignado:
+          incertidumbre: baja
+          estado:
+          avance:
+
+        - wb: Migración data histórica
+          tamaño: L
+          recursos:
+            - perfil:
+              dedicación:
+              asignado:
+          incertidumbre: baja
+          estado:
+          avance:
+
+    - hito: Integraciones con clientes
+      tareas:
+        - wb: API Fenix AZA release LIMS
+          tamaño: S
+          recursos:
+            - perfil:
+              dedicación:
+              asignado:
+          incertidumbre: baja
+          estado:
+          avance:
+
+        - wb: ARES release LIMS
+          tamaño: M
+          recursos:
+            - perfil:
+              dedicación:
+              asignado:
+          incertidumbre: baja
+          estado:
+          avance:
+
+    - hito: APIs entre aplicaciones idiem
+      tareas:
+        - wb: Migración API Facturación (ADI/ Boleta exenta)
+          tamaño: M
+          recursos:
+            - perfil:
+              dedicación:
+              asignado:
+          incertidumbre: baja
+          estado:
+          avance:
+
+        - wb: Integración Salesforce/ Timesheet
+          tamaño: M
+          recursos:
+            - perfil:
+              dedicación:
+              asignado:
+          incertidumbre: baja
+          estado:
+          avance:
+
+    - hito: Integraciones Odoo
+      tareas:
+        - wb: API Salesforce Odoo (T:506566)
+          tamaño: indef
+          recursos:
+            - perfil:
+              dedicación:
+              asignado:
+          incertidumbre: baja
+          estado:
+          avance:
+
+        - wb: Integración Odoo/ Emisión OC (sólo creación)
+          tamaño: M
+          recursos:
+            - perfil:
+              dedicación:
+              asignado:
+          incertidumbre: baja
+          estado:
+          avance:
+
+        - wb: Integración Odoo / Ciclo de vida OC (completo)
+          tamaño: M
+          recursos:
+            - perfil:
+              dedicación:
+              asignado:
+          incertidumbre: media
+          estado:
+          avance:
+
+        - wb: Intregración Odoo/ CC idiem
+          tamaño: M
+          recursos:
+            - perfil:
+              dedicación:
+              asignado:
+          incertidumbre: media
+          estado:
+          avance:
+
+        - wb: Sincronización de cuentas contables Odoo
+          tamaño: indef
+          recursos:
+            - perfil:
+              dedicación:
+              asignado:
+          incertidumbre: media
+          estado:
+          avance:
+
+        - wb: Integración Odoo / SOL (T:780447)
+          tamaño: S
+          recursos:
+            - perfil:
+              dedicación:
+              asignado:
+          incertidumbre: baja
+          estado:
+          avance:
+
+    - hito: Upgrade frameworks
+      tareas:
+        - wb: Upgrade Boleta Digital
+          tamaño: L
+          recursos:
+            - perfil:
+              dedicación:
+              asignado:
+          incertidumbre: media
+          estado:
+          avance:
+
+        - wb: Upgrade API Core (v20- LTS)
+          tamaño: M
+          recursos:
+            - perfil:
+              dedicación:
+              asignado:
+          incertidumbre: baja
+          estado:
+          avance:
+
+        - wb: Upgrade SOL
+          tamaño: L
+          recursos:
+            - perfil:
+              dedicación:
+              asignado:
+          incertidumbre: baja
+          estado:
+          avance:
+
+        - wb: Upgrade SOL App
+          tamaño: L
+          recursos:
+            - perfil:
+              dedicación:
+              asignado:
+          incertidumbre: baja
+          estado:
+          avance:
+
+        - wb: Upgrade SOL API / SOL CORE
+          tamaño: L
+          recursos:
+            - perfil:
+              dedicación:
+              asignado:
+          incertidumbre: baja
+          estado:
+          avance:
+
+        - wb: Upgrade IntraDTI
+          tamaño: L
+          recursos:
+            - perfil:
+              dedicación:
+              asignado:
+          incertidumbre: baja
+          estado:
+          avance:
+
+        - wb: Upgrade Mi Idiem
+          tamaño: M
+          recursos:
+            - perfil:
+              dedicación:
+              asignado:
+          incertidumbre: baja
+          estado:
+          avance:
+
+        - wb: Upgrade idiem.cl
+          tamaño: M
+          recursos:
+            - perfil:
+              dedicación:
+              asignado:
+          incertidumbre: baja
+          estado:
+          avance:
+
+    - hito: Tickets e issues correctivos
+      tareas:
+        - wb: Tickets e issues Boleta Digital
+          tamaño: S
+          recursos:
+            - perfil:
+              dedicación:
+              asignado:
+          incertidumbre: media
+          estado:
+          avance:
+
+        - wb: Tickets e issues Intranet Azul
+          tamaño: M
+          recursos:
+            - perfil:
+              dedicación:
+              asignado:
+          incertidumbre: media
+          estado:
+          avance:
+
+        - wb: Tickets e issues IntranetDTI
+          tamaño: M
+          recursos:
+            - perfil:
+              dedicación:
+              asignado:
+          incertidumbre: alta
+          estado:
+          avance:
+
+        - wb: Tickets e issues SOL
+          tamaño: M
+          recursos:
+            - perfil:
+              dedicación:
+              asignado:
+          incertidumbre: media
+          estado:
+          avance:
+
+        - wb: Tickets e issues Plataforma de clientes
+          tamaño: M
+          recursos:
+            - perfil:
+              dedicación:
+              asignado:
+          incertidumbre: baja
+          estado:
+          avance:
+
+    - hito: Mejoras técnicas IntraDTI
+      tareas:
+    - hito: Mejoras técnicas SOL
+      tareas:
+        - wb: Reemplazo "obra" por "oportunidad"
+          tamaño: S
+          recursos:
+            - perfil:
+              dedicación:
+              asignado:
+          incertidumbre: media
+          estado:
+          avance:
+
+        - wb: Logs de registro de transacciones SOL
+          tamaño: M
+          recursos:
+            - perfil:
+              dedicación:
+              asignado:
+          incertidumbre: media
+          estado:
+          avance:
+
+        - wb: Solución SOL APP borrado de BD
+          tamaño: M
+          recursos:
+            - perfil:
+              dedicación:
+              asignado:
+          incertidumbre: media
+          estado:
+          avance:

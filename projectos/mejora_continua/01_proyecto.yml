@@ -1,0 +1,36 @@
+# 01_proyecto.yml — Datos generales del proyecto (solo lo que no se puede calcular)
+# Alimenta: "Portafolio: avance", "[Proyecto]: resumen" y el índice.
+#
+# Se calculan solos (no se escriben aquí):
+#   puntos, días, avance, dificultad, esfuerzo, desviación, capacidad y estado.
+#   fin estimado = fecha del último hito (03_milestones.yml).
+#   Equivalencias tamaño → puntos/días: constantes PUNTOS y DIAS de generar_reporte.py.
+
+proyecto:
+  nombre: Mejora continua
+  prioridad: 1
+
+  objetivo: >
+    "I...."
+
+  mensaje_clave: "" # vacío = se genera con el avance, hitos y pendientes
+
+  alcance:
+    - Consulta de informes históricos
+    - Consulta de resultados de ensayos provenientes de LIMS
+    - Visualización digital de documentos
+    - Descarga de informes y resultados
+    - Acceso seguro mediante autenticación
+
+  resultados_esperados:
+    - Clientes consultan sus informes sin solicitarlos manualmente
+    - Clientes acceden a planillas consolidadas de sus resultados
+
+  fuera_alcance:
+    - Captura de datos generados por plataforma intranet Azul (servicio hormigones)
+
+  # cambios_alcance: Sin cambios aprobados en el período.
+
+  # Opcionales: solo para forzar un valor distinto del calculado
+  # estado: en_riesgo          # en_curso | en_riesgo | bloqueado | no_iniciado  (🟢 🟡 🔴 ⚪)
+  # fin_estimado: 31/03/2027   # dd/mm/aaaa

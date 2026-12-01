@@ -11,9 +11,9 @@ proyecto:
   prioridad: 1
 
   objetivo: >
-    Implementar una plataforma digital que permita a los clientes consultar sus
+    "Implementar una plataforma digital que permita a los clientes consultar sus
     informes históricos y resultados de ensayos, facilitando el acceso oportuno,
-    seguro y centralizado a la información generada por IDIEM.
+    seguro y centralizado a la información generada por IDIEM."
 
   mensaje_clave: "" # vacío = se genera con el avance, hitos y pendientes
 

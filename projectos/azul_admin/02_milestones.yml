@@ -1,0 +1,252 @@
+# 02_milestones.yml — Hitos y tareas (fuente de verdad del avance)
+# Alimenta: alcance, qué está / qué no está, puntos, avance %, dificultad, carga por persona
+# y, con las fechas de los hitos, fin estimado, desviación y capacidad.
+#
+# Por hito:   hito, descripcion, fecha_comprometida (dd/mm/aaaa)
+# Por tarea:  wb, detalle (opcional), tamaño (XS|S|M|L|XL|XXL; vacío = sin estimar),
+#             asignado (iniciales de 02_equipo.yml), incertidumbre (baja|media|alta),
+#             estado (finalizado|wip|pausado|backlog),
+#             avance (0 a 1; si falta, generar_reporte.py asume 1 en finalizado y 0 en el resto)
+# Equivalencias tamaño → puntos/días: constantes PUNTOS y DIAS de generar_reporte.py.
+
+proyecto:
+  nombre: Migración Administrativa Intranet Azul
+  prioridad: 2
+  entregas:
+    - hito: Flujo de rendiciones UCO
+      descripcion: "Implementación de un flujo con aprobaciones para la rendición de documentos"
+      fecha_comprometida: 17/11/2026
+      tareas:
+        - wb: Flujo de rendición de boletas
+          tamaño: L
+          recursos:
+            - perfil: backend
+              dedicación: 0.75
+              asignado: SC
+            - perfil: fullstack
+              dedicación: 1
+              asignado: ACC
+          incertidumbre: alta
+          estado: finalizado
+          avance: 1
+
+        - wb: Flujo de rendición de facturas
+          tamaño: M
+          recursos:
+            - perfil: backend
+              dedicación: 0.75
+              asignado: SC
+            - perfil: fullstack
+              dedicación: 1
+              asignado: ACC
+          incertidumbre: alta
+          estado: finalizado
+          avance: 1
+
+        - wb: Integración rendiciones (informat)
+          tamaño: M
+          recursos:
+            - perfil: integraciones
+              dedicación: 0.25
+              asignado: EM
+            - perfil: integraciones
+              dedicación: 0.5
+              asignado: JP
+          incertidumbre: media
+          estado: wip
+          avance: 0.75
+
+    - hito: Flujo de solicitudes UCO
+      descripcion: "Implementación de un flujo con aprobaciones para la solicitud de provisorios"
+      fecha_comprometida: 31/12/2026
+      tareas:
+        - wb: Flujo de solicitud de provisorios
+          tamaño: L
+          recursos:
+            - perfil: backend
+              dedicación: 0.75
+              asignado: SC
+            - perfil: fullstack
+              dedicación: 1
+              asignado: ACC
+          incertidumbre: alta
+          estado: backend
+          avance: 0
+
+        - wb: Flujo de solicitud de caja chica
+          tamaño: M
+          recursos:
+            - perfil: backend
+              dedicación: 0.75
+              asignado: SC
+            - perfil: fullstack
+              dedicación: 1
+              asignado: ACC
+          incertidumbre: alta
+          estado: backlog
+          avance: 0
+
+    - hito: Migración Control de Gestión
+      descripcion: "Migración de funcionalidades asociadas a procesos de la unidad UCG"
+      tareas:
+        - wb: Presupuesto e imprevistos
+          tamaño: L
+          recursos:
+            - perfil: backend
+              dedicación: 0.75
+              asignado: SC
+            - perfil: fullstack
+              dedicación: 1
+              asignado: ACC
+          incertidumbre: alta
+          estado: backlog
+          avance: 0
+
+        - wb: Provisiones y reversas
+          tamaño: L
+          recursos:
+            - perfil: backend
+              dedicación: 0.75
+              asignado: SC
+            - perfil: fullstack
+              dedicación: 1
+              asignado: ACC
+          incertidumbre: alta
+          estado: backlog
+          avance: 0
+
+        - wb: Traspasos internos
+          tamaño: L
+          recursos:
+            - perfil: backend
+              dedicación: 0.75
+              asignado: SC
+            - perfil: fullstack
+              dedicación: 1
+              asignado: ACC
+          incertidumbre: alta
+          estado: backlog
+          avance: 0
+
+        - wb: Publicación de Centro de costos IDIEM
+          tamaño: S
+          recursos:
+            - perfil: backend
+              dedicación: 0.75
+              asignado: SC
+            - perfil: fullstack
+              dedicación: 1
+              asignado: ACC
+          incertidumbre: baja
+          estado: backlog
+          avance: 0
+
+        - wb: Reportes
+          tamaño: S
+          recursos:
+            - perfil: backend
+              dedicación: 0.75
+              asignado: SC
+            - perfil: fullstack
+              dedicación: 1
+              asignado: ACC
+          incertidumbre: baja
+          estado: backlog
+          avance: 0
+
+    - hito: Asistencia RRHH
+      descripcion: "Migración de funcionalidades para el registro y seguimiento de la asistencia"
+      fecha_comprometida: 29/01/2027
+      tareas:
+        - wb: Solicitud de horas extra RRHH
+          tamaño: M
+          recursos:
+            - perfil: backend
+              dedicación: 0.75
+              asignado: SC
+            - perfil: fullstack
+              dedicación: 1
+              asignado: ACC
+          incertidumbre: baja
+          estado: backlog
+          avance: 0
+
+        - wb: Modificaciones API Justificaciones (UCampus)
+          tamaño: S
+          recursos:
+            - perfil: integraciones
+              dedicación: 0.25
+              asignado: EM
+            - perfil: integraciones
+              dedicación: 1
+              asignado: JP
+          incertidumbre: media
+          estado: backlog
+          avance: 0
+
+        - wb: Modificaciones API Omisiones (UCampus)
+          tamaño: M
+          recursos:
+            - perfil: backend
+              dedicación: 0.75
+              asignado: SC
+            - perfil: fullstack
+              dedicación: 1
+              asignado: ACC
+          incertidumbre: media
+          estado: backlog
+          avance: 0
+
+        - wb: Migración reloj control (ADI)
+          tamaño: L
+          recursos:
+            - perfil: backend
+              dedicación: 0.75
+              asignado: SC
+            - perfil: fullstack
+              dedicación: 1
+              asignado: ACC
+          incertidumbre: media
+          estado: backlog
+          avance: 0
+
+    - hito: Módulos misceláneos
+      tareas:
+        - wb: Emisión de cheques UCO
+          tamaño: M
+          recursos:
+            - perfil: backend
+              dedicación: 0.75
+              asignado: SC
+            - perfil: fullstack
+              dedicación: 1
+              asignado: ACC
+          incertidumbre: media
+          estado: backlog
+          avance: 0
+
+        - wb: Generador números únicos de oficios
+          tamaño: M
+          recursos:
+            - perfil: backend
+              dedicación: 0.75
+              asignado: SC
+            - perfil: fullstack
+              dedicación: 1
+              asignado: ACC
+          incertidumbre: baja
+          estado: backlog
+          avance: 0
+
+        - wb: Módulo SST / Licencias de conducir
+          tamaño: L
+          recursos:
+            - perfil: backend
+              dedicación: 0.75
+              asignado: SC
+            - perfil: fullstack
+              dedicación: 1
+              asignado: ACC
+          incertidumbre: alta
+          estado: backlog
+          avance: 0

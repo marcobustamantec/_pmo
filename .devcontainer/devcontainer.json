@@ -22,7 +22,7 @@
         "python.defaultInterpreterPath": "/usr/local/bin/python",
         "python.terminal.activateEnvironment": true,
         "editor.formatOnSave": true,
-        "markdown.marp.enableHtml": true
+        "markdown.marp.html": "all"
       }
     }
   },

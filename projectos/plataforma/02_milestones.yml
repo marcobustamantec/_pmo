@@ -1,4 +1,4 @@
-# 03_milestones.yml — Hitos y tareas (fuente de verdad del avance)
+# 02_milestones.yml — Hitos y tareas (fuente de verdad del avance)
 # Alimenta: alcance, qué está / qué no está, puntos, avance %, dificultad, carga por persona
 # y, con las fechas de los hitos, fin estimado, desviación y capacidad.
 #
@@ -19,42 +19,60 @@ proyecto:
       tareas:
         - wb: Módulo Servicios informes (filtros)
           tamaño: S
-          asignado: [DG]
+          recursos:
+            - perfil: fullstack
+              dedicación: 1
+              asignado: DG
           incertidumbre: baja
           estado: finalizado
           avance: 1
 
         - wb: Corrección de informes con mal clasificados
           tamaño: M
-          asignado: [EM]
+          recursos:
+            - perfil: integraciones
+              dedicación: 0.2
+              asignado: EM
           incertidumbre: baja
           estado: finalizado
           avance: 1
 
         - wb: Bloqueo Intranet Azul para evitar informes mal clasificados
           tamaño: S
-          asignado: [EM]
+          recursos:
+            - perfil: integraciones
+              dedicación: 0.2
+              asignado: EM
           incertidumbre: media
           estado: finalizado
           avance: 1
 
         - wb: Sincronización servicios ejecutados módulo resultados (muestreo y ensayos)
           tamaño: S
-          asignado: [NS]
+          recursos:
+            - perfil: funcional
+              dedicación: 0.2
+              asignado: NS
           incertidumbre: media
           estado: finalizado
           avance: 1
 
         - wb: Dashboard (genérico) Release Piloto
           tamaño: S
-          asignado: [EM]
+          recursos:
+            - perfil: fullstack
+              dedicación: 0.2
+              asignado: NS
           incertidumbre: media
           estado: finalizado
           avance: 1
 
         - wb: Actualización campos fecha de ensayo (inicio- termino)
           tamaño: S
-          asignado: [IV]
+          recursos:
+            - perfil: lims
+              dedicación: 0.2
+              asignado: IV
           incertidumbre: baja
           estado: finalizado
           avance: 1
@@ -65,7 +83,10 @@ proyecto:
       tareas:
         - wb: Módulo Resultados (aridos/ químicos) - Muestreo y Ensayos
           tamaño: M
-          asignado: [DG]
+          recursos:
+            - perfil: fullstack
+              dedicación: 1
+              asignado: DG
           incertidumbre: baja
           estado: finalizado
           avance: 1
@@ -79,8 +100,11 @@ proyecto:
             - Anclaje a perfil de usuario interno idiem
             - Permisos de acceso a todos los clientes de idiem
             - Cambio en la fuente de datos de clientes para filtrar por los que tienen datos en servicios ejecutados
-          tamaño: M
-          asignado: [DG]
+          tamaño: S
+          recursos:
+            - perfil: fullstack
+              dedicación: 1
+              asignado: DG
           incertidumbre: baja
           estado: backlog
           avance: 0
@@ -94,8 +118,11 @@ proyecto:
             - Reset de filtros
             - Ordenamiento de filas segun columnas
             - Búsqueda que soporte tildes y ñ
-          tamaño: S
-          asignado: [DG]
+          tamaño: M
+          recursos:
+            - perfil: fullstack
+              dedicación: 1
+              asignado: DG
           incertidumbre: baja
           estado: backlog
           avance: 0
@@ -105,10 +132,28 @@ proyecto:
             - Resultados no muestran "10 exp 6"
             - Puntuación de decimales y datos
             - KPI's de "Servicios completados"
+          tamaño: S
+          recursos:
+            - perfil: lims
+              dedicación: 0.2
+              asignado: IV
+          incertidumbre: alta
+          estado: backlog
+          avance: 0
+
+        - wb: Sincronización de data de proyectos (LIMS > Plataforma)
+          detalle: |
             - Integración de cambios LIMS de datos SOL Proyectos
             - Integración de cambios LIMS de datos SOL muestras
           tamaño: M
-          asignado: [IV]
+          recursos:
+            - perfil: lims
+              dedicación: 0.2
+              asignado: IV
+            - perfil: fullstack
+              dedicación: 0.4
+              asignado: CG
+
           incertidumbre: alta
           estado: backlog
           avance: 0
@@ -117,8 +162,11 @@ proyecto:
           detalle: |
             - Autorización de resultados de ensayo (Divisiones)
             - Implementación flujo de autorización de resultados de ensayo
-          tamaño:
-          asignado: [IV]
+          tamaño: S
+          recursos:
+            - perfil: lims
+              dedicación: 0.2
+              asignado: NS
           incertidumbre: alta
           estado: backlog
           avance: 0
@@ -129,7 +177,10 @@ proyecto:
       tareas:
         - wb: Migración data (muestreo y samplings > capa 2)
           tamaño: S
-          asignado: [EM]
+          recursos:
+            - perfil: integraciones
+              dedicación: 0.4
+              asignado: EM
           incertidumbre: baja
           estado: finalizado
           avance: 1
@@ -139,20 +190,37 @@ proyecto:
             - Integración con capa 2
             - Interface de visualización de resultados de ensayos
             - Interface de visualización de resultados de muestreo
-            - Pantalla de visualización de resultados por obra
-            - Libro de obras
           tamaño: M
-          asignado: [DG]
+          recursos:
+            - perfil: integraciones
+              dedicación: 0.4
+              asignado: EM
           incertidumbre: baja
           estado: finalizado
           avance: 1
 
+        - wb: Módulo Resultados hormigones (Visualización obras)
+          detalles:
+            - Pantalla de visualización de resultados por obra
+            - Libro de obras
+          tamaño: S
+          recursos:
+            - perfil: fullstack
+              dedicación: 1
+              asignado: DG
+          incertidumbre: baja
+          estado: backlog
+          avance: 0
+
         - wb: Módulo de Administración FTP / Integración
           detalle: |
-            - Backend (ok)
-            - Integración con FTP para la entrega de resultados a clientes
+            - Configuración API Key integración 
+            - Configuración parámetros FTP para la entrega de resultados a clientes
           tamaño: S
-          asignado: [DG]
+          recursos:
+            - perfil: fullstack
+              dedicación: 1
+              asignado: DG
           incertidumbre: baja
           estado: wip
           avance: 0.5
@@ -163,21 +231,33 @@ proyecto:
             - Refactorización de Consolidate Data
             - Nuevos modelos de reporte
           tamaño: M
-          asignado: [OS]
+          recursos:
+            - perfil: fullstack
+              dedicación: 1
+              asignado: OS
           incertidumbre: media
           estado: finalizado
           avance: 1
 
         - wb: Email de alertas clientes
-          tamaño: M
-          asignado: [DG]
+          tamaño: S
+          recursos:
+            - perfil: fullstack
+              dedicación: 1
+              asignado: DG
           incertidumbre: media
           estado: backlog
           avance: 0
 
         - wb: Migración alertas operacionales internas Hormigones
           tamaño: M
-          asignado: [NS, EM]
+          recursos:
+            - perfil: funcional
+              dedicación: 0.2
+              asignado: NS
+            - perfil: fullstack
+              dedicación: 0.4
+              asignado: CG
           incertidumbre: media
           estado: backlog
           avance: 0
@@ -186,9 +266,22 @@ proyecto:
       descripcion: Entrega de resultados para los servicios de aceros
       fecha_comprometida: 15/02/2027
       tareas:
+        - wb: Diseño de interfaces para visualización de muestreo y ensayos
+          tamaño: M
+          recursos:
+            - perfil: funcional
+              dedicación: 0.05
+              asignado: CG
+          incertidumbre: baja
+          estado: wip
+          avance: 0.25
+
         - wb: Servicios Aceros Muestreo y ensayos para informes DAC
           tamaño: M
-          asignado: [DG]
+          recursos:
+            - perfil: fullstack
+              dedicación: 1
+              asignado: DG
           incertidumbre: baja
           estado: backlog
           avance: 0
@@ -203,7 +296,10 @@ proyecto:
             - Alertas por intermitencia de sensores
             - Mejoras en la gestión de permisos de usuario
           tamaño: M
-          asignado: [OS]
+          recursos:
+            - perfil: fullstack
+              dedicación: 1
+              asignado: OS
           incertidumbre: baja
           estado: pausado
           avance: 0
@@ -214,7 +310,10 @@ proyecto:
             - Gráfico de acelerómetros
             - Gráfico de Strain Gages
           tamaño: M
-          asignado: [OS]
+          recursos:
+            - perfil: fullstack
+              dedicación: 1
+              asignado: OS
           incertidumbre: baja
           estado: backlog
           avance: 0
@@ -223,9 +322,25 @@ proyecto:
       descripcion: Entrega de resultados para los servicios de geotecnia
       fecha_comprometida: 15/05/2027
       tareas:
+        - wb: Diseño de interfaces para visualización de muestreo y ensayos (suelos)
+          tamaño: M
+          recursos:
+            - perfil: funcional
+              dedicación: 0.05
+              asignado: CG
+          incertidumbre: baja
+          estado: wip
+          avance: 0.25
+
         - wb: Servicios cd Muestreo y ensayos e informes DGL (suelos)
           tamaño: L
-          asignado: [DG, OS]
+          recursos:
+            - perfil: fullstack
+              dedicación: 1
+              asignado: OS
+            - perfil: fullstack
+              dedicación: 1
+              asignado: DG
           incertidumbre: alta
           estado: backlog
           avance: 0
@@ -236,7 +351,16 @@ proyecto:
       tareas:
         - wb: Ajustes UX UI
           tamaño: L
-          asignado: [DG, OS, NS]
+          recursos:
+            - perfil: funcional
+              dedicación: 0.5
+              asignado: NS
+            - perfil: fullstack
+              dedicación: 1
+              asignado: OS
+            - perfil: fullstack
+              dedicación: 1
+              asignado: DG
           incertidumbre: alta
           estado: backlog
           avance: 0
@@ -252,7 +376,16 @@ proyecto:
             - Dashboard DGL (suelos)
             - Dashboard DHC Hormigones
           tamaño: M
-          asignado: [DG]
+          recursos:
+            - perfil: funcional
+              dedicación: 0.5
+              asignado: NS
+            - perfil: fullstack
+              dedicación: 1
+              asignado: OS
+            - perfil: fullstack
+              dedicación: 1
+              asignado: DG
           incertidumbre: alta
           estado: backlog
           avance: 0
@@ -263,14 +396,26 @@ proyecto:
       tareas:
         - wb: Mejora continua (nuevas alertas y nuevas funcionalidades)
           tamaño: M
-          asignado: [OS, NS]
+          recursos:
+            - perfil: funcional
+              dedicación: 0.5
+              asignado: NS
+            - perfil: fullstack
+              dedicación: 1
+              asignado: OS
           incertidumbre: alta
           estado: backlog
           avance: 0
 
         - wb: Dashboard de inicio
           tamaño: S
-          asignado: [OS, NS]
+          recursos:
+            - perfil: funcional
+              dedicación: 0.5
+              asignado: NS
+            - perfil: fullstack
+              dedicación: 1
+              asignado: OS
           incertidumbre: alta
           estado: backlog
           avance: 0

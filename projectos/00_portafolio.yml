@@ -11,7 +11,3 @@ fecha_corte: "" # dd/mm/aaaa — vacío = fecha_reporte. Base de desviación y c
 
 # Opcionales
 pie_de_pagina: "PTI | Seguimiento del portafolio de proyectos"
-feriados: [] # dd/mm/aaaa; se descuentan de los días hábiles (capacidad y desviación)
-# feriados:
-#   - 25/12/2026
-#   - 01/01/2027

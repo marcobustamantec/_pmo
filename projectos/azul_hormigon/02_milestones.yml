@@ -3,47 +3,69 @@ proyecto:
   prioridad: 1
   entregas:
     - hito: Prueba de concepto muestreo
+      descripcion: "Prueba conceptual del f proceso de muestreo, incluyendo validaciones funcionales de la aplicación"
+      fecha_comprometida: 15/01/2027
       tareas:
         - wb: Mejoras formulario dinámico web/app
           tamaño: L
-          asignado: [CG]
+          recursos:
+            - perfil: backend
+              dedicación: 1
+              asignado: CG
           incertidumbre: alta
           estado: finalizado
           avance: 1
 
         - wb: Implementación tipo de servicio hormigones
           tamaño: S
-          asignado: [CG]
+          recursos:
+            - perfil: funcional
+              dedicación: 1
+              asignado: CG
           incertidumbre: media
           estado: backlog
           avance: 0
 
         - wb: Nuevas funcionalidades formularios dinámico web/app
           tamaño: L
-          asignado: [CG]
+          recursos:
+            - perfil: fullstack
+              dedicación: 1
+              asignado: CG
           incertidumbre: alta
           estado: backlog
           avance: 0
 
         - wb: Implementar en app soporte caché offline de listados de datos
           tamaño: M
-          asignado: [CG]
+          recursos:
+            - perfil: fullstack
+              dedicación: 1
+              asignado: CG
           incertidumbre: media
           estado: backlog
           avance: 0
 
     - hito: Operación base muestreo
+      descripcion: "Ciclo completo del proceso de muestreo, incluyendo aplicaciones satélites"
+      fecha_comprometida: 15/02/2027
       tareas:
         - wb: Creación monitor de frecuencias
           tamaño: L
-          asignado: [CG]
+          recursos:
+            - perfil: fullstack
+              dedicación: 1
+              asignado: CG
           incertidumbre: alta
           estado: backlog
           avance: 0
 
         - wb: Ajustes/recrear al mantenedor de plantas
           tamaño: M
-          asignado: [CG]
+          recursos:
+            - perfil: fullstack
+              dedicación: 1
+              asignado: CG
           incertidumbre: alta
           estado: backlog
           avance: 0
@@ -57,84 +79,125 @@ proyecto:
 
         - wb: Incorporación del estado "Pérdida por Laboratorio”
           tamaño: M
-          asignado: [CG]
+          recursos:
+            - perfil: fullstack
+              dedicación: 1
+              asignado: CG
           incertidumbre: alta
           estado: backlog
           avance: 0
 
         - wb: Actualización de ID obras de hormigones por convivencia con sol
           tamaño: M
-          asignado: [CG]
+          recursos:
+            - perfil: fullstack
+              dedicación: 1
+              asignado: CG
           incertidumbre: alta
           estado: backlog
           avance: 0
 
     - hito: Ciclo completo muestreo (retiros)
+      descripcion: "Ciclo completo del proceso de muestreo y retiro"
+      fecha_comprometida: 26/02/2027
       tareas:
         - wb: Implementar nuevo proceso de retiro
           tamaño: XL
-          asignado: [RS, CG]
+          recursos:
+            - perfil: fullstack
+              dedicación: 1
+              asignado: RS
+            - perfil: funcional
+              dedicación: 0.4
+              asignado: CG
           incertidumbre: alta
           estado: wip
           avance: 0.1
 
         - wb: Migración APP retiro
           tamaño: L
-          asignado: [RS, CG]
+          recursos:
+            - perfil: fullstack
+              dedicación: 1
+              asignado: RS
           incertidumbre: alta
           estado: backlog
           avance: 0
 
     - hito: Integraciones muestreo
+      descripcion: "Operación de muestreo integrado con aplicaciones operacionales"
+      fecha_comprometida: 26/02/2027
       tareas:
         - wb: Ajustar/recrear integración ondemand de clientes
           tamaño: S
-          asignado: [NM, EM]
-          incertidumbre: alta
-          estado: backlog
-          avance: cancelado
-
-        - wb: Ajustar/recrear integración FTP a clientes
-          tamaño: M
-          asignado: [NM, EM]
+          recursos:
+            - perfil: integraciones
+              dedicación: 0.25
+              asignado: EM
           incertidumbre: alta
           estado: backlog
           avance: 0
 
+        - wb: Ajustar/recrear integración FTP a clientes
+          tamaño: S
+          recursos:
+            - perfil: integraciones
+              dedicación: 0.25
+              asignado: EM
+          incertidumbre: alta
+          estado: cancelado
+          avance: 0
+
         - wb: Evaluación/implementación mantención muestras antiguas
-          tamaño: M
-          asignado: [EM]
+          tamaño: S
+          recursos:
+            - perfil: integraciones
+              dedicación: 0.25
+              asignado: EM
           incertidumbre: baja
           estado: finalizado
           avance: 1
 
         - wb: Configuración de integración de hormigones a LIMS
           tamaño: S
-          asignado: [CG]
+          recursos:
+            - perfil: backend
+              dedicación: 0.25
+              asignado: CG
           incertidumbre: baja
           estado: backlog
           avance: 0
 
     - hito: Mejora evolutiva muestreo
+      descripcion: "Ciclo completo del proceso de muestreo y retiro"
+      fecha_comprometida: 26/02/2027
       tareas:
         - wb: Migración de información base de mantenedores
           tamaño: S
-          asignado: []
+          recursos:
+            - perfil: fullstack
+              dedicación: 1
+              asignado: RS
           incertidumbre: alta
           estado:
           avance:
 
         - wb: Generación número de control de obra
           tamaño: M
-          asignado: []
+          recursos:
+            - perfil: fullstack
+              dedicación: 1
+              asignado: RS
           incertidumbre: alta
           estado:
           avance:
 
         - wb: Carga masiva de programación
           tamaño: M
-          asignado: []
+          recursos:
+            - perfil: fullstack
+              dedicación: 1
+              asignado: CG
           incertidumbre: alta
           estado:
           avance:
-

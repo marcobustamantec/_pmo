@@ -1,0 +1,88 @@
+# 00_recursos.yml — Datos requeridos para planificación
+equivalencia:
+  - dias:
+      XS: 1
+      S: 5
+      M: 15
+      L: 35
+      XL: 80
+      XXL: 100
+
+  - puntos:
+      XS: 1
+      S: 3
+      M: 8
+      L: 21
+      XL: 55
+      XXL: 124
+
+capacidad:
+  dias_habiles_mes: 20
+  disponibilidad_efectiva: 0.75
+  dias_productivos_mes: 15
+
+feriados:
+  - 07/12/2027
+  - 08/12/2027
+  - 25/12/2026
+  - 01/01/2027
+
+# dd/mm/aaaa; se descuentan de los días hábiles (capacidad y desviación)
+
+recursos:
+  - funcionario: NS
+    nombre: "Nicole Sepúlveda"
+    rol: Lider
+    no_disponible:
+      - inicio: 20/11/2026
+        termino: 11/12/2026
+
+  - funcionario: DG
+    nombre: Diego Gonzalez
+    rol: Celula
+
+  - funcionario: OS
+    nombre: Oscar Soza
+    rol: Celula
+
+  - funcionario: CG
+    nombre: Cristian Gomez
+    rol: Lider
+    no_disponible:
+      - inicio: 14/12/2026
+        termino: 01/01/2027
+
+  - funcionario: RS
+    nombre: Rodolfo Silva
+    rol: Celula
+
+  - funcionario: EM
+    nombre: Elias Meza
+    rol: Lider
+
+  - funcionario: NM
+    nombre: Nicolas Millar
+    rol: Celula
+
+  - funcionario: JP
+    nombre: Javier Placencia
+    rol: Celula
+
+  - funcionario: SC
+    nombre: Sebastian Conlledo
+    rol: Lider
+    no_disponible:
+      - inicio: 21/12/2026
+        termino: 01/01/2027
+
+  - funcionario: ACC
+    nombre: Andrés Casas-Cordero
+    rol: Celula
+
+  - funcionario: IV
+    nombre: Ignacio Vergara
+    rol: LIMS
+
+  - funcionario: MA
+    nombre: Matias Alburquenque
+    rol: Celula
