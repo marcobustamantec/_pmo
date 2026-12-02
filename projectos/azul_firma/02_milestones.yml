@@ -1,0 +1,272 @@
+proyecto:
+  nombre: Firmador Azul
+  entregas:
+    - hito: Blueprint Firmador
+      tareas:
+        - wb: Modelo de datos y arquitectura
+          tamaño: M
+          asignado: []
+          incertidumbre: baja
+          estado:
+          avance:
+
+        - wb: Plan detallado
+          tamaño: M
+          asignado: []
+          incertidumbre: baja
+          estado:
+          avance:
+
+        - wb: UX/ UI Firmador
+          tamaño: M
+          asignado: []
+          incertidumbre: baja
+          estado:
+          avance:
+
+    - hito: Integraciones Firmador
+      tareas:
+        - wb: Integración FEA Core (IDIEM Signature)
+          tamaño: S
+          asignado: []
+          incertidumbre: baja
+          estado:
+          avance:
+
+        - wb: Plataforma Capa 2
+          tamaño: S
+          asignado: []
+          incertidumbre: baja
+          estado:
+          avance:
+
+        - wb: Mensajería éxito/ fallo
+          tamaño: S
+          asignado: []
+          incertidumbre: baja
+          estado:
+          avance:
+
+        - wb: Integración API Documents (end point)
+          tamaño: M
+          asignado: []
+          incertidumbre: baja
+          estado:
+          avance:
+
+        - wb: Integración API Core (sampling)
+          tamaño: S
+          asignado: []
+          incertidumbre: baja
+          estado:
+          avance:
+
+        - wb: Integración LIMS
+          tamaño: S
+          asignado: []
+          incertidumbre: baja
+          estado:
+          avance:
+
+        - wb: Tareas programadas de cierre transacciones
+          tamaño: S
+          asignado: []
+          incertidumbre: baja
+          estado:
+          avance:
+
+        - wb: idiem AUTH
+          tamaño: M
+          asignado: []
+          incertidumbre: baja
+          estado:
+          avance:
+
+    - hito: Interfaz de usuario Firmador
+      tareas:
+        - wb: Bandeja de validación
+          tamaño: S
+          asignado: []
+          incertidumbre: media
+          estado:
+          avance:
+
+        - wb: Bandeja de firma
+          tamaño: S
+          asignado: []
+          incertidumbre: media
+          estado:
+          avance:
+
+        - wb: Visualización de documentos individual
+          tamaño: S
+          asignado: []
+          incertidumbre: media
+          estado:
+          avance:
+
+        - wb: Visualización de documentos masiva
+          tamaño: S
+          asignado: []
+          incertidumbre: media
+          estado:
+          avance:
+
+        - wb: Descarga de documentos
+          tamaño: S
+          asignado: []
+          incertidumbre: media
+          estado:
+          avance:
+
+        - wb: Filtros de búsqueda / paginación
+          tamaño: S
+          asignado: []
+          incertidumbre: media
+          estado:
+          avance:
+
+    - hito: Flujo unitario Firmador
+      tareas:
+        - wb: Carga manual de documentos
+          tamaño: S
+          asignado: []
+          incertidumbre: baja
+          estado:
+          avance:
+
+        - wb: Firma unitario
+          tamaño: S
+          asignado: []
+          incertidumbre: baja
+          estado:
+          avance:
+
+        - wb: Rechazo unitario
+          tamaño: S
+          asignado: []
+          incertidumbre: baja
+          estado:
+          avance:
+
+        - wb: Anulación unitaria
+          tamaño: S
+          asignado: []
+          incertidumbre: baja
+          estado:
+          avance:
+
+        - wb: Validación unitaria
+          tamaño: S
+          asignado: []
+          incertidumbre: baja
+          estado:
+          avance:
+
+    - hito: Flujo masivo Firmador
+      tareas:
+        - wb: Firma masiva
+          tamaño: S
+          asignado: []
+          incertidumbre: baja
+          estado:
+          avance:
+
+        - wb: Rechazo masivo
+          tamaño: S
+          asignado: []
+          incertidumbre: baja
+          estado:
+          avance:
+
+        - wb: Anular masivo
+          tamaño: S
+          asignado: []
+          incertidumbre: baja
+          estado:
+          avance:
+
+        - wb: Validación masiva
+          tamaño: S
+          asignado: []
+          incertidumbre: baja
+          estado:
+          avance:
+
+    - hito: Funciones adicionales Firmador
+      tareas:
+        - wb: Anular masivo modo admin
+          tamaño: S
+          asignado: []
+          incertidumbre: media
+          estado:
+          avance:
+
+        - wb: Indicadores
+          tamaño: M
+          asignado: []
+          incertidumbre: baja
+          estado:
+          avance:
+
+        - wb: Reportes
+          tamaño: M
+          asignado: []
+          incertidumbre: baja
+          estado:
+          avance:
+
+        - wb: Gestión de metadatos
+          tamaño: M
+          asignado: []
+          incertidumbre: baja
+          estado:
+          avance:
+
+        - wb: Integración vía WS Ares - cartas de anulación
+          tamaño: S
+          asignado: []
+          incertidumbre: media
+          estado:
+          avance:
+
+        - wb: Integración con clientes (REVISAR)
+          tamaño: S
+          asignado: []
+          incertidumbre: baja
+          estado:
+          avance:
+
+    - hito: Tareas background Intranet Azul
+      tareas:
+        - wb: Tareas programadas background (crones)
+          tamaño: S
+          asignado: []
+          incertidumbre: baja
+          estado:
+          avance:
+
+    - hito: Servicios a clientes Intranet Azul
+      tareas:
+        - wb: API entre idiem y clientes
+          tamaño: M
+          asignado: []
+          incertidumbre: media
+          estado:
+          avance:
+
+        - wb: Plataforma AZA
+          tamaño: indef
+          asignado: []
+          incertidumbre: media
+          estado:
+          avance:
+
+    - hito: Rúbrica Firmador
+      tareas:
+        - wb: Posición rúbrica
+          tamaño: M
+          asignado: []
+          incertidumbre: alta
+          estado:
+          avance:

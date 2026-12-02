@@ -95,6 +95,24 @@ proyecto:
       descripcion: Mejoras detectadas en la fase de piloto y correcciones de errores
       fecha_comprometida: 31/12/2026
       tareas:
+        - wb: Mejoras de usabilidad (UX/UI) en módulo resultados
+          detalle: |
+            - Incorporar la visualización de los resultados de ensayo en ver detalles
+            - KPI's de "Servicios completados"
+            - Mejorar formato Hormigones para que se alinie a la plataforma
+            - Descarga de boletas SOL
+            - Reset de filtros
+            - Ordenamiento de filas segun columnas
+            - Búsqueda que soporte tildes y ñ
+          tamaño: S
+          recursos:
+            - perfil: fullstack
+              dedicación: 1
+              asignado: DG
+          incertidumbre: baja
+          estado: wip
+          avance: 0.75
+
         - wb: Perfil de usuario interno (Permisos para funcionarios idiem)
           detalle: |
             - Anclaje a perfil de usuario interno idiem
@@ -106,26 +124,8 @@ proyecto:
               dedicación: 1
               asignado: DG
           incertidumbre: baja
-          estado: backlog
-          avance: 0
-
-        - wb: Mejoras de usabilidad (UX/UI) en módulo resultados
-          detalle: |
-            - Incorporar la visualización de los resultados de ensayo en ver detalles
-            - KPI's de "Servicios completados"
-            - Mejorar formato Hormigones para que se alinie a la plataforma
-            - Descarga de boletas SOL
-            - Reset de filtros
-            - Ordenamiento de filas segun columnas
-            - Búsqueda que soporte tildes y ñ
-          tamaño: M
-          recursos:
-            - perfil: fullstack
-              dedicación: 1
-              asignado: DG
-          incertidumbre: baja
-          estado: backlog
-          avance: 0
+          estado: wip
+          avance: 0.5
 
         - wb: Sincronización de data ensayos (LIMS > Plataforma)
           detalle: |
@@ -138,8 +138,8 @@ proyecto:
               dedicación: 0.2
               asignado: IV
           incertidumbre: alta
-          estado: backlog
-          avance: 0
+          estado: wip
+          avance: 0.5
 
         - wb: Sincronización de data de proyectos (LIMS > Plataforma)
           detalle: |
@@ -166,7 +166,7 @@ proyecto:
           recursos:
             - perfil: lims
               dedicación: 0.2
-              asignado: NS
+              asignado: IV
           incertidumbre: alta
           estado: backlog
           avance: 0
@@ -216,6 +216,7 @@ proyecto:
           detalle: |
             - Configuración API Key integración 
             - Configuración parámetros FTP para la entrega de resultados a clientes
+            - Backend (finalizado)
           tamaño: S
           recursos:
             - perfil: fullstack
@@ -223,7 +224,7 @@ proyecto:
               asignado: DG
           incertidumbre: baja
           estado: wip
-          avance: 0.5
+          avance: 0.25
 
         - wb: Análisis y tendencias
           detalles:

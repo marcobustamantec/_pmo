@@ -1,0 +1,24 @@
+# 01_definicion.yml — Se completa una vez y se toca poco.
+id: OPER-001
+nombre: Firmador Azul
+subtitulo: Implementación del flujo de trabajo de muestreo de hormigones en la plataforma SOL
+responsable: Célula de integraciones
+
+periodo: { desde: 2026-11-01, hasta: 2026-11-30 }
+fecha_reporte: 2026-11-24
+
+objetivo: >
+  Implementar el flujo de trabajo de muestreo de hormigones en la plataforma SOL,
+  optimizando procesos y mejoras funcionales respecto a la operación actual, soportada por la plataforma Intranet Azul.
+
+alcance:
+  - Mejoras en core SOL para soportar la implementación de nuevas reglas de negocio
+  - Habilitación de la aplicación de muestreo en plataforma SOL
+  - Habilitación de la aplicación de retiros en plataforma SOL
+  -
+
+resultados_esperados:
+  - Clientes consultan sus informes sin solicitarlos manualmente
+  - Clientes acceden a planillas consolidadas de sus resultados
+
+# cambios_alcance: Sin cambios aprobados en el período.

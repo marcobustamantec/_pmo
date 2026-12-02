@@ -9,21 +9,23 @@ Estructura esperada (la raíz es la carpeta donde está este script, o --raiz):
     <carpeta_proyecto>/      una por proyecto, todas con la misma estructura
         01_proyecto*.yml     02_milestones*.yml     03_alcance*.yml     04_gestion*.yml
 
-Cómo se calcula la tabla de entregables (lo que pediste):
+Cómo se calcula:
   * Avance de cada tarea: finalizado = 1, backlog = 0; en wip/pausado se usa el campo
     "avance" redondeado al múltiplo de 0.25 más cercano (0, .25, .5, .75, 1).
   * Pendiente de una tarea = equivalencia[tamaño] × (1 − avance), en puntos y en días.
-  * Tarea sin tamaño = no se puede sumar; se cuenta como pendiente y se advierte.
-  * Las tareas están en orden de ejecución, así que los días se suman linealmente en
-    secuencia: el cierre real de un hito = fecha de corte + días pendientes ACUMULADOS
-    (suyos y de los hitos anteriores), contados en días hábiles (sin sábados, domingos
-    ni feriados).
-  * Brecha = días acumulados − días hábiles disponibles hasta la fecha comprometida.
-    Positiva = la fecha comprometida no alcanza con el estado actual de las tareas.
-  * Ausencias (no_disponible en 00_planificacion.yml): la secuencia avanza tarea por tarea y
-    un día solo cuenta para una tarea si al menos una de las personas asignadas está
-    disponible. Si todas están ausentes, la tarea espera y el cierre se corre.
-  * Supuesto conservador: suma lineal, sin paralelismo entre tareas.
+  * Tarea sin tamaño = no se puede programar; se cuenta como pendiente y se advierte.
+  * Programación por recurso: las tareas se recorren en el orden del archivo (proyectos por
+    prioridad, luego hitos y tareas). Cada tarea parte en cuanto sus personas tienen
+    capacidad libre: cada persona tiene 100% por día y una tarea con dedicación 0.5 usa la
+    mitad (tope ajustable con --capacidad). Respeta fecha_inicio del hito e inicio_estimado de la tarea como mínimo. Las
+    tareas que no comparten recursos corren en paralelo; las que sí, esperan su turno. Los
+    recursos se comparten entre proyectos (el de menor número de prioridad se programa primero).
+  * Cierre estimado de un hito = fin de su última tarea. Brecha = días hábiles entre la fecha
+    comprometida y ese cierre (positiva = la fecha no alcanza). Solo cuentan días hábiles
+    (sin sábados, domingos ni feriados).
+  * Ausencias (no_disponible en 00_planificacion.yml): una persona ausente no aporta ni
+    consume capacidad ese día. Una tarea avanza un día si al menos una de sus personas está
+    disponible y las presentes tienen capacidad; si no, espera.
 
 Modelo de recursos (02_milestones): cada tarea trae  recursos: [{perfil, dedicación, asignado}].
   * El tamaño de la tarea define su DURACIÓN en días (equivalencia de 00_planificacion.yml).
@@ -31,8 +33,17 @@ Modelo de recursos (02_milestones): cada tarea trae  recursos: [{perfil, dedicac
     esa duración. Esfuerzo de una persona = días × dedicación (días-persona).
   * Se sigue aceptando el formato antiguo  asignado: [DG, OS]  (se asume dedicación 1).
 
-Genera dos archivos: reporte_portafolio.html (por proyecto) y reporte_portafolio_recursos.html
-(recurso a recurso: tareas por proyecto, carga mensual y sobreasignación).
+Genera cuatro archivos: reporte_portafolio.html (por proyecto), reporte_portafolio_recursos.html
+(recurso a recurso: tareas por proyecto, carga mensual y esperas),
+reporte_portafolio_imprimible.html (hoja de trabajo para revisar tareas con cada líder, A4
+horizontal, un proyecto por página) y reporte_portafolio.md.
+
+Fechas de inicio (opcionales): en un hito, fecha_inicio = no empiezan antes de ese día; en una
+tarea, inicio_estimado = ídem. El cálculo respeta esas fechas como mínimo. En la Gantt, el plan
+va de fecha_inicio (o inicio de la primera tarea) a la fecha comprometida, y el estimado va del
+inicio de la primera tarea pendiente al cierre estimado.
+Estados válidos: finalizado | wip | pausado | backlog | cancelado (se excluye del avance y de
+la carga). Estado vacío = backlog.
 
 Secciones por proyecto: Alcance y supuestos · Riesgos · Fechas comprometidas vs. cierre
 estimado · Tareas · Carga pendiente por persona.
@@ -40,7 +51,10 @@ estimado · Tareas · Carga pendiente por persona.
 Uso:
     python dashboard_portafolio.py
     python dashboard_portafolio.py --raiz ruta/portafolio --corte 01/12/2026
-Salida: reporte_portafolio.html y reporte_portafolio.md en la raíz (cambia con --salida).
+    python dashboard_portafolio.py --dir-salida ruta/reportes
+    python dashboard_portafolio.py --capacidad 1.5     # permite programar hasta 150% por persona
+Salida: los cuatro archivos en la raíz, o en --dir-salida (se crea si no existe).
+--salida cambia el nombre base (por defecto reporte_portafolio.html).
 """
 import argparse
 import glob
@@ -58,6 +72,7 @@ except ImportError:
     sys.exit("Falta PyYAML. Instálalo con:  pip install pyyaml")
 
 AVANCES = (0, 0.25, 0.5, 0.75, 1)
+CAPACIDAD = 1.0  # capacidad máxima por persona y día (1.0 = 100%); se cambia con --capacidad
 TOLERANCIA = 5  # días hábiles de brecha que se consideran "ajustado" (amarillo)
 MESES = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"]
 ESTADOS_HITO = {
@@ -162,7 +177,44 @@ def avance_efectivo(estado, raw):
     return min(AVANCES, key=lambda a: abs(a - x))
 
 
-def cargar_proyecto(carpeta, eq, recursos, corte, feriados, indisp):
+def programar_tarea(t, h, corte, feriados, indisp, ocup):
+    """Asigna días a la tarea según la capacidad libre de sus personas (ocup[r][día] = uso, máx. 1)."""
+    t["espera"] = t["espera_rec"] = 0
+    t["uso"] = {}
+    rem = t["pend_dias"]
+    if rem <= 1e-9:
+        return
+    d = corte + timedelta(days=1)
+    for lim in (h["fecha_inicio"], t["inicio_min"]):
+        if lim and lim > d:
+            d = lim
+    recs = [x for x in t["recursos"] if x["asignado"]]
+    for _ in range(3650):
+        if es_habil(d, feriados):
+            presentes = [x for x in recs if not any(a <= d <= b for a, b in indisp.get(x["asignado"], []))]
+            if recs and not presentes:
+                t["espera"] += 1
+            else:
+                f = min(1.0, rem)
+                for x in presentes:
+                    if x["ded"] > 0:
+                        f = min(f, (CAPACIDAD - ocup.get(x["asignado"], {}).get(d, 0)) / x["ded"])
+                if f > 1e-9:
+                    for x in presentes:
+                        o = ocup.setdefault(x["asignado"], {})
+                        o[d] = o.get(d, 0) + x["ded"] * f
+                    t["uso"][d] = f
+                    t["ini"] = t["ini"] or d
+                    t["fin"] = d
+                    rem -= f
+                    if rem <= 1e-9:
+                        return
+                else:
+                    t["espera_rec"] += 1
+        d += timedelta(days=1)
+
+
+def cargar_proyecto(carpeta, eq, recursos, corte, feriados, indisp, ocup):
     def uno(patron):
         r = sorted(glob.glob(os.path.join(carpeta, patron)))
         return cargar(r[0]) if r else {}
@@ -171,7 +223,7 @@ def cargar_proyecto(carpeta, eq, recursos, corte, feriados, indisp):
     ms = uno("*milestones*.yml").get("proyecto", {}) or {}
     alcance = uno("03_alcance*.yml")
     gestion = uno("04_gestion*.yml")
-    avisos, legacy = [], []
+    avisos, legacy, sin_estado = [], [], []
 
     p = {
         "carpeta": os.path.basename(carpeta),
@@ -188,11 +240,15 @@ def cargar_proyecto(carpeta, eq, recursos, corte, feriados, indisp):
     for h in ms.get("entregas", []) or []:
         tareas = []
         for t in h.get("tareas", []) or []:
-            estado = str(t.get("estado", "backlog")).strip().lower()
-            if estado not in ("finalizado", "wip", "pausado", "backlog"):
+            estado = str(t.get("estado") or "").strip().lower()
+            if not estado:
+                sin_estado.append(str(t.get("wb")))
+                estado = "backlog"
+            if estado not in ("finalizado", "wip", "pausado", "backlog", "cancelado"):
                 avisos.append(f"Tarea «{t.get('wb')}»: estado «{estado}» desconocido; se trata como wip.")
             tam = str(t.get("tamaño", t.get("tamano", "")) or "").strip().upper()
-            av = avance_efectivo(estado, t.get("avance"))
+            cancelada = estado == "cancelado"
+            av = 1.0 if cancelada else avance_efectivo(estado, t.get("avance"))
             pts, dias = eq["puntos"].get(tam), eq["dias"].get(tam)
             det = t.get("detalle", t.get("detalles"))
             wb = str(t.get("wb", "(sin nombre)"))
@@ -213,6 +269,7 @@ def cargar_proyecto(carpeta, eq, recursos, corte, feriados, indisp):
                 avisos.append(f"Tarea «{wb}» sin recursos asignados.")
             tareas.append({
                 "wb": wb, "tam": tam, "estado": estado, "av": av, "ini": None, "fin": None,
+                "cancelada": cancelada, "inicio_min": parse_fecha(t.get("inicio_estimado")),
                 "recursos": recs, "asignado": [r["asignado"] for r in recs if r["asignado"]], "incert": str(t.get("incertidumbre", "") or ""),
                 "pts": pts, "dias": dias,
                 "pend_pts": (pts or 0) * (1 - av), "pend_dias": (dias or 0) * (1 - av),
@@ -220,79 +277,60 @@ def cargar_proyecto(carpeta, eq, recursos, corte, feriados, indisp):
             })
         p["hitos"].append({
             "nombre": str(h.get("hito", "(sin nombre)")), "descripcion": str(h.get("descripcion", "")),
-            "fecha_hito": parse_fecha(h.get("fecha_comprometida")), "tareas": tareas,
+            "fecha_hito": parse_fecha(h.get("fecha_comprometida")), "fecha_inicio": parse_fecha(h.get("fecha_inicio")),
+            "tareas": tareas,
         })
 
+    if sin_estado:
+        avisos.append(f"{len(sin_estado)} tarea(s) sin estado (se asume backlog): " + "; ".join(sin_estado))
     if legacy:
         avisos.append(f"{len(legacy)} tarea(s) con el formato antiguo «asignado:» (se asume dedicación 100%): " + "; ".join(legacy))
 
-    # cálculo secuencial: tarea por tarea, en orden de ejecución
-    acum_d = acum_p = 0.0
+    # programación por recurso, en el orden de ejecución del archivo
     prev = None
-    cursor, credito = corte, 0.0
     for h in p["hitos"]:
         pend = [t for t in h["tareas"] if t["av"] < 1]
         for t in pend:
-            rem, t["espera"], t["uso"] = t["pend_dias"], 0, {}
-            uso = min(credito, rem)
-            credito -= uso
-            rem -= uso
-            if uso > 1e-9:
-                t["ini"] = cursor
-                t["uso"][cursor] = uso
-            while rem > 1e-9:
-                cursor += timedelta(days=1)
-                if not es_habil(cursor, feriados):
-                    continue
-                if disponible(t["asignado"], cursor, indisp):
-                    if t["ini"] is None:
-                        t["ini"] = cursor
-                    toma = min(1.0, rem)
-                    t["uso"][cursor] = t["uso"].get(cursor, 0) + toma
-                    rem -= toma
-                    credito = 1.0 - toma
-                else:
-                    t["espera"] += 1
-            t["fin"] = cursor
+            programar_tarea(t, h, corte, feriados, indisp, ocup)
         h["pend"] = pend
+        h["inicio_est"] = min((t["ini"] for t in pend if t["ini"]), default=None)
+        if h["fecha_inicio"] and h["fecha_hito"] and h["fecha_inicio"] > h["fecha_hito"]:
+            avisos.append(f"Hito «{h['nombre']}»: fecha_inicio posterior a la fecha comprometida.")
         h["n_pend"] = len(pend)
         h["pts_pend"] = sum(t["pend_pts"] for t in pend)
         h["dias_pend"] = sum(t["pend_dias"] for t in pend)
         h["espera"] = sum(t["espera"] for t in pend)
+        h["espera_rec"] = sum(t["espera_rec"] for t in pend)
         h["sin_estimar"] = [t for t in pend if t["dias"] is None]
         h["recursos"] = sorted({r for t in pend for r in t["asignado"]})
-        acum_d += h["dias_pend"]
-        acum_p += h["pts_pend"]
-        h["acum_dias"], h["acum_pts"] = acum_d, acum_p
         h["disp"] = dias_habiles(corte, h["fecha_hito"], feriados) if h["fecha_hito"] else None
         if h["n_pend"] == 0:
             h["estado"], h["cierre"], h["brecha"] = "terminado", None, None
         else:
-            h["cierre"] = cursor
-            h["brecha"] = dias_habiles(h["fecha_hito"], cursor, feriados) if h["fecha_hito"] else None
+            h["cierre"] = max((t["fin"] for t in pend if t["fin"]), default=corte)
+            h["brecha"] = dias_habiles(h["fecha_hito"], h["cierre"], feriados) if h["fecha_hito"] else None
             b = h["brecha"]
             h["estado"] = "riesgo" if b is None or b > TOLERANCIA else ("ajustado" if b > 0 else "ok")
         if h["fecha_hito"] is None:
             avisos.append(f"Hito «{h['nombre']}» sin fecha_comprometida.")
         elif prev and h["fecha_hito"] < prev:
-            avisos.append(f"Hito «{h['nombre']}» tiene fecha anterior a la del hito previo; revisa el orden de ejecución.")
+            avisos.append(f"Hito «{h['nombre']}» tiene fecha anterior a la del hito previo (con recursos compartidos, las tareas del hito previo se programan primero).")
         prev = h["fecha_hito"] or prev
         if h["sin_estimar"]:
             avisos.append(f"Hito «{h['nombre']}»: {len(h['sin_estimar'])} tarea(s) sin tamaño "
                           f"({', '.join(t['wb'] for t in h['sin_estimar'])}); su esfuerzo no está en la suma.")
 
-    todas = [t for h in p["hitos"] for t in h["tareas"]]
+    todas = [t for h in p["hitos"] for t in h["tareas"] if not t["cancelada"]]
     tot_pts = sum(t["pts"] or 0 for t in todas)
     p["avance"] = sum((t["pts"] or 0) * t["av"] for t in todas) / tot_pts if tot_pts else 0
     p["n_tareas"], p["n_pend"] = len(todas), sum(1 for t in todas if t["av"] < 1)
     p["pausadas"] = [(h["nombre"], t) for h in p["hitos"] for t in h["tareas"] if t["estado"] == "pausado"]
     p["alta_inc"] = [t for t in todas if t["av"] < 1 and t["incert"].lower() == "alta"]
     p["en_riesgo"] = sum(1 for h in p["hitos"] if h["estado"] == "riesgo")
-    ult = next((h for h in reversed(p["hitos"]) if h["fecha_hito"]), None)
-    pend_h = [h for h in p["hitos"] if h["cierre"]]
-    p["ultimo_comprometido"] = ult["fecha_hito"] if ult else None
-    p["cierre_final"] = pend_h[-1]["cierre"] if pend_h else None
-    p["brecha_final"] = pend_h[-1]["brecha"] if pend_h else None
+    p["ultimo_comprometido"] = max((h["fecha_hito"] for h in p["hitos"] if h["fecha_hito"]), default=None)
+    p["cierre_final"] = max((h["cierre"] for h in p["hitos"] if h["cierre"]), default=None)
+    p["brecha_final"] = (dias_habiles(p["ultimo_comprometido"], p["cierre_final"], feriados)
+                         if p["cierre_final"] and p["ultimo_comprometido"] else None)
 
     # carga por persona: días-persona = días pendientes × dedicación
     carga = {}
@@ -373,10 +411,11 @@ summary{cursor:pointer;font-weight:500}
 .g-head span{position:absolute;transform:translateX(-50%)}
 .g-row{border-top:1px solid var(--ln);padding:4px 0;font-size:13px}
 .g-row small{display:block;color:var(--mut)}
-.g-track{height:24px}
-.g-bar{position:absolute;top:10px;height:4px;border-radius:2px;background:var(--c);opacity:.55}
-.mk{position:absolute;top:5px;width:12px;height:12px;border:2px solid var(--ink);background:var(--sf);transform:translateX(-6px) rotate(45deg)}
-.ci{position:absolute;top:5px;width:14px;height:14px;border-radius:50%;transform:translateX(-7px);background:var(--c);border:2px solid var(--sf)}
+.g-track{height:30px}
+.g-plan{position:absolute;top:5px;height:7px;border:1px solid var(--mut);background:var(--soft);border-radius:2px}
+.g-bar{position:absolute;top:16px;height:8px;border-radius:2px;background:var(--c)}
+.mk{position:absolute;top:2px;width:11px;height:11px;border:2px solid var(--ink);background:var(--sf);transform:translateX(-5px) rotate(45deg)}
+.ci{position:absolute;top:15px;width:12px;height:12px;border-radius:50%;transform:translateX(-6px);background:var(--c);border:2px solid var(--sf)}
 .hoy{position:absolute;top:-4px;bottom:-4px;width:0;border-left:2px dashed var(--bad)}
 .leg{display:flex;gap:16px;flex-wrap:wrap;color:var(--mut);font-size:13px;margin-top:8px}
 a{color:inherit}
@@ -396,13 +435,19 @@ def recursos_html(iniciales, nombres):
     return "".join(f'<abbr title="{e(nombres.get(r, r))}">{e(r)}</abbr>' for r in iniciales) or "—"
 
 
+def av_txt(t):
+    return "—" if t.get("cancelada") else f'{t["av"] * 100:.0f}%'
+
+
 def recursos_ded_html(t, nombres):
     return "".join(f'<abbr title="{e(nombres.get(x["asignado"], x["asignado"]))} · {e(x["perfil"] or "sin perfil")}">'
                    f'{e(x["asignado"])} {x["ded"] * 100:.0f}%</abbr>' for x in t["recursos"]) or "—"
 
 
 def gantt(p, corte):
-    fechas = [corte] + [h["fecha_hito"] for h in p["hitos"] if h["fecha_hito"]] + [h["cierre"] for h in p["hitos"] if h["cierre"]]
+    fechas = [corte]
+    for h in p["hitos"]:
+        fechas += [x for x in (h["fecha_hito"], h["cierre"], h["fecha_inicio"], h["inicio_est"]) if x]
     t0, t1 = min(fechas) - timedelta(days=7), max(fechas) + timedelta(days=14)
     span = max((t1 - t0).days, 1)
 
@@ -418,21 +463,30 @@ def gantt(p, corte):
     for h in p["hitos"]:
         cls = ESTADOS_HITO[h["estado"]][1]
         tr = f'<b class="hoy" style="left:{pc(corte):.2f}%" title="Fecha de corte"></b>'
+        inicio_plan = h["fecha_inicio"] or h["inicio_est"]
+        if inicio_plan and h["fecha_hito"] and inicio_plan <= h["fecha_hito"]:
+            a, b = pc(inicio_plan), pc(h["fecha_hito"])
+            tr += (f'<i class="g-plan" style="left:{a:.2f}%;width:{max(b - a, 0.3):.2f}%" '
+                   f'title="Plan: {fmt_f(inicio_plan)} → {fmt_f(h["fecha_hito"])}"></i>')
+        if h["cierre"] and h["inicio_est"]:
+            a, b = pc(h["inicio_est"]), pc(h["cierre"])
+            tr += (f'<i class="g-bar {cls}" style="left:{a:.2f}%;width:{max(b - a, 0.3):.2f}%" '
+                   f'title="Estimado: {fmt_f(h["inicio_est"])} → {fmt_f(h["cierre"])}"></i>')
         if h["cierre"]:
-            a, b = pc(corte), pc(h["cierre"])
-            tr += (f'<i class="g-bar {cls}" style="left:{a:.2f}%;width:{max(b - a, 0.3):.2f}%"></i>'
-                   f'<i class="ci {cls}" style="left:{b:.2f}%" title="Cierre estimado {fmt_f(h["cierre"])}"></i>')
+            tr += f'<i class="ci {cls}" style="left:{pc(h["cierre"]):.2f}%" title="Cierre estimado {fmt_f(h["cierre"])}"></i>'
         if h["fecha_hito"]:
             tr += f'<i class="mk" style="left:{pc(h["fecha_hito"]):.2f}%" title="Comprometido {fmt_f(h["fecha_hito"])}"></i>'
+        ini_txt = f"Inicio {fmt_f(h['fecha_inicio'] or h['inicio_est'])} · " if (h["fecha_inicio"] or h["inicio_est"]) else ""
         if h["estado"] == "terminado":
-            sub = f'Comprometido {fmt_f(h["fecha_hito"])} · terminado'
+            sub = f'{ini_txt}comprometido {fmt_f(h["fecha_hito"])} · terminado'
         else:
             b = "" if h["brecha"] is None else f' ({h["brecha"]:+d} d hábiles)'
             esp = f' · incluye {h["espera"]} d de espera por ausencias' if h["espera"] else ""
-            sub = f'Comprometido {fmt_f(h["fecha_hito"])} · cierre {fmt_f(h["cierre"])}{b}{esp}'
+            sub = f'{ini_txt}comprometido {fmt_f(h["fecha_hito"])} · cierre {fmt_f(h["cierre"])}{b}{esp}'
         out += (f'<div class="g-row"><div>{e(h["nombre"])}<small>{e(sub)}</small></div>'
                 f'<div class="g-track">{tr}</div></div>')
-    leyenda = ('<div class="leg"><span>◇ Fecha comprometida</span><span>● Cierre estimado (suma lineal)</span>'
+    leyenda = ('<div class="leg"><span>▭ Plan (inicio → fecha comprometida)</span><span>▬ Estimado (inicio de tareas → cierre)</span>'
+               '<span>◇ Fecha comprometida</span><span>● Cierre estimado</span>'
                '<span style="color:var(--bad)">┆ Fecha de corte</span></div>')
     return f'<div class="scroll">{out}</div></div>{leyenda}'
 
@@ -445,7 +499,7 @@ def detalle_tareas(p, nombres):
             f'<td class="n">{fmt_n(t["pts"]) if t["pts"] is not None else "—"}</td>'
             f'<td class="n">{fmt_n(t["dias"]) if t["dias"] is not None else "—"}</td>'
             f'<td>{recursos_ded_html(t, nombres)}</td><td>{e(t["incert"])}</td>'
-            f'<td>{e(t["estado"])}</td><td class="n">{t["av"] * 100:.0f}%</td></tr>' for t in h["tareas"])
+            f'<td>{e(t["estado"])}</td><td class="n">{av_txt(t)}</td></tr>' for t in h["tareas"])
         out += (f'<details><summary>{e(h["nombre"])} · {len(h["tareas"])} tareas, {h["n_pend"]} pendientes</summary>'
                 '<div class="scroll"><table><tr><th>Tarea</th><th>Tamaño</th><th class="n">Puntos</th><th class="n">Días</th>'
                 f'<th>Recursos (dedicación)</th><th>Incertidumbre</th><th>Estado</th><th class="n">Avance</th></tr>{filas}</table></div></details>')
@@ -510,6 +564,11 @@ def seccion_riesgos(p, nombres):
                 aus.append(f'<tr><td>{e(t["wb"])}</td><td>{e(h["nombre"])}</td><td class="n">{t["espera"]}</td><td>{e(rangos)}</td></tr>')
     if aus:
         out += "<h4>Ausencias que retrasan tareas</h4>" + tabla(["Tarea", "Hito", "Días hábiles de espera", "Ausencias"], aus)
+    # esperas por recurso ocupado
+    ocu = [f'<tr><td>{e(t["wb"])}</td><td>{e(h["nombre"])}</td><td>{recursos_ded_html(t, nombres)}</td><td class="n">{t["espera_rec"]}</td></tr>'
+           for h in p["hitos"] for t in h["pend"] if t["espera_rec"]]
+    if ocu:
+        out += "<h4>Esperas por recurso ocupado</h4>" + tabla(["Tarea", "Hito", "Recursos", "Días hábiles de espera"], ocu)
     # stoppers
     stp = ges.get("stoppers") or []
     filas = []
@@ -541,7 +600,7 @@ def seccion_riesgos(p, nombres):
     # próximos pasos
     pasos = [(x.get("accion"), x.get("responsable"), x.get("fecha")) for x in ges.get("proximos_pasos") or [] if x.get("accion")]
     if not pasos:
-        pasos = [(f'Terminar «{t["wb"]}» (avance {t["av"] * 100:.0f}%)', ", ".join(t["asignado"]), "")
+        pasos = [(f'Terminar «{t["wb"]}» (avance {av_txt(t)})', ", ".join(t["asignado"]), "")
                  for h in p["hitos"] for t in h["tareas"] if t["estado"] == "wip"]
         pasos += [(f'Decidir {d.get("id")}: {d.get("decision")}', d.get("decide"), d.get("fecha_limite")) for d in decs]
     if pasos:
@@ -567,9 +626,8 @@ def seccion_proyecto(p, corte, nombres):
     fue = "".join(f"<li>{e(x)}</li>" for x in p["fuera_alcance"] if x)
     sup = "".join(f"<li>{e(x)}</li>" for x in p["supuestos"])
     alcance = f"<h4>Alcance</h4><ul>{ali or '<li>—</li>'}</ul><h4>Fuera de alcance</h4><ul>{fue or '<li>—</li>'}</ul><h4>Supuestos</h4><ul>{sup or '<li>—</li>'}</ul>"
-    fechas = (gantt(p, corte) + '<p class="note">Cierre estimado = fecha de corte + días pendientes sumados en orden de ejecución '
-              '(días hábiles, sin feriados ni ausencias). Un día cuenta para una tarea si al menos una persona asignada está disponible. '
-              'Brecha positiva = el cierre queda después de la fecha comprometida.</p>')
+    fechas = (gantt(p, corte) + '<p class="note">Cierre estimado = fin de la última tarea del hito. Las tareas se programan en orden de ejecución y cada una parte cuando sus personas tienen capacidad libre '
+              '(100% por persona y día, compartida entre proyectos), sin contar feriados ni ausencias. Brecha positiva = el cierre queda después de la fecha comprometida.</p>')
     carga_t = (f'<div class="scroll"><table><tr><th>Persona</th><th class="n">Tareas pendientes</th><th class="n">Puntos</th><th class="n">Días-persona</th>'
                f'<th>Ausencias desde el corte</th></tr>{carga}</table></div>'
                '<p class="note">Días-persona = días pendientes de la tarea × dedicación de la persona. Los puntos de una tarea compartida se reparten según la dedicación.</p>')
@@ -696,13 +754,14 @@ def fila_asignacion(a, feriados=frozenset()):
     return (f'<tr><td>{e(p["nombre"])}</td><td>{e(h["nombre"])}</td><td title="{e(t["detalle"])}">{e(t["wb"])}</td>'
             f'<td>{e(x["perfil"] or "—")}</td><td class="n">{x["ded"] * 100:.0f}%</td>'
             f'<td>{e(t["tam"] or "sin estimar")}</td><td class="n">{fmt_n(t["dias"]) if t["dias"] is not None else "—"}</td>'
-            f'<td class="n">{fmt_n(dp)}</td><td>{e(t["estado"])} {t["av"] * 100:.0f}%</td>'
+            f'<td class="n">{fmt_n(dp)}</td><td>{e(t["estado"])} {av_txt(t)}</td>'
             f'<td class="n">{fmt_f(t["ini"]) if t["av"] < 1 else "—"}</td><td class="n">{fmt_f(t["fin"]) if t["av"] < 1 else "—"}</td>'
-            f'<td class="n">{fmt_f(h["fecha_hito"])}</td><td>{atraso if t["av"] < 1 else "—"}</td></tr>')
+            f'<td class="n">{fmt_f(h["fecha_hito"])}</td><td>{atraso if t["av"] < 1 else "—"}</td>'
+            f'<td class="n">{(t["espera_rec"] or "—") if t["av"] < 1 else "—"}</td></tr>')
 
 
 CAB_ASIG = ["Proyecto", "Hito", "Tarea", "Perfil", "Dedicación", "Tamaño", "Días", "Días-persona pend.", "Estado",
-            "Inicio estimado", "Fin estimado", "Hito comprometido", "Fin vs. hito"]
+            "Inicio estimado", "Fin estimado", "Hito comprometido", "Fin vs. hito", "Espera por recurso (d)"]
 
 
 def generar_recursos_html(port, proys, corte, reporte, nombres, roles, feriados, indisp, link=""):
@@ -732,17 +791,20 @@ def generar_recursos_html(port, proys, corte, reporte, nombres, roles, feriados,
         aus = "; ".join(f"{fmt_f(a)}–{fmt_f(b)}" for a, b in indisp.get(r, []) if b >= corte)
         cuerpo = (f'<p class="note">Proyectos: {e(", ".join(proyectos))}' + (f" · Ausencias desde el corte: {e(aus)}" if aus else "") + "</p>"
                   + (tabla(CAB_ASIG, [fila_asignacion(a, feriados) for a in pend]) if pend else '<p class="note">Sin tareas pendientes.</p>')
-                  + (f'<details><summary>Finalizadas ({len(hechas)})</summary>{tabla(CAB_ASIG, [fila_asignacion(a, feriados) for a in hechas])}</details>' if hechas else ""))
+                  + (f'<details><summary>Finalizadas o canceladas ({len(hechas)})</summary>{tabla(CAB_ASIG, [fila_asignacion(a, feriados) for a in hechas])}</details>' if hechas else ""))
         resumen = (f'{e(r)} · {e(nombres.get(r, r))} <span class="ro">{e(roles.get(r, ""))} · {len(pend)} tareas pendientes · '
                    f'{fmt_n(dpers)} días-persona · pico {pico * 100:.0f}%{" ⚠" if pico > 1 + 1e-9 else ""}</span>')
         secciones += f'<div id="r-{e(r)}">' + sec(resumen, cuerpo) + "</div>"
     cab_m = "".join(f'<th class="h">{MESES[x.month - 1]} {x:%y}</th>' for x in meses)
     mat = tabla(["Recurso", "Rol", "Proyectos", "Tareas pend.", "Días-persona pend."] + [f'{MESES[x.month - 1]} {x:%y}' for x in meses], matriz)
-    al = "".join(f'<div class="alert">{e(a)}</div>' for a in alertas) or '<p class="note">Nadie supera el 100% de dedicación.</p>'
+    al = "".join(f'<div class="alert">{e(a)}</div>' for a in alertas) or '<p class="note">Nadie supera el 100% de dedicación: la programación pospone las tareas en vez de superponerlas.</p>'
+    esp_f = [f'<tr><td>{e(p["nombre"])}</td><td>{e(h["nombre"])}</td><td>{e(t["wb"])}</td><td>{recursos_ded_html(t, nombres)}</td><td class="n">{t["espera_rec"]}</td></tr>'
+             for p in proys for h in p["hitos"] for t in h["pend"] if t["espera_rec"]]
+    esperas = ("<h4>Tareas que esperan por un recurso ocupado</h4>" + tabla(["Proyecto", "Hito", "Tarea", "Recursos", "Días hábiles de espera"], esp_f)) if esp_f else ""
     sin = [f"{nombres[r]} ({r})" for r in nombres if r not in filas]
     nota = ('<p class="note">Carga mensual = promedio diario de la suma de dedicaciones de las tareas activas (la duración de cada tarea es su tamaño en días, '
-            'en el orden de ejecución de su proyecto). Los días de ausencia no cuentan. ⚠ = algún día supera el 100%, por ejemplo por tareas simultáneas '
-            'de proyectos distintos.</p>' + (f'<p class="note">Sin asignaciones: {e(", ".join(sin))}.</p>' if sin else ""))
+            'en el orden de ejecución de su proyecto). Los días de ausencia no cuentan. Cada persona tiene una capacidad máxima por día (hoy: ' + f"{CAPACIDAD * 100:.0f}%" + '): '
+            'si dos tareas la necesitan a la vez, la de menor prioridad espera. ⚠ solo aparece si una tarea pide más del 100%.</p>' + (f'<p class="note">Sin asignaciones: {e(", ".join(sin))}.</p>' if sin else ""))
     return f"""<!DOCTYPE html><html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1"><title>Recursos · {e(port.get('nombre', 'Portafolio'))}</title>
 <style>{CSS}{CSS_REC}</style></head><body><main>
@@ -751,18 +813,117 @@ def generar_recursos_html(port, proys, corte, reporte, nombres, roles, feriados,
 <div class="ctl"><button onclick="document.querySelectorAll('details').forEach(d=>d.open=true)">Expandir todo</button>
 <button onclick="document.querySelectorAll('details').forEach(d=>d.open=false)">Contraer todo</button></div>
 {sec('Carga mensual por recurso', mat + nota)}
-{sec('Sobreasignación', al)}
+{sec('Sobreasignación y esperas por recurso', al + esperas)}
 <h2 style="margin-top:28px">Asignaciones por recurso</h2>{secciones}
 </main></body></html>"""
 
 
+# ───────────────────────────── versión imprimible ─────────────────────────────
+CSS_PRINT = """
+@page{size:A4 landscape;margin:11mm 10mm 12mm}
+*{box-sizing:border-box}
+body{margin:0;background:#e9ecef;color:#111;font:11px/1.35 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.pagina{background:#fff;max-width:1120px;margin:14px auto;padding:14px 18px}
+.pagina+.pagina{page-break-before:always;break-before:page}
+h1{font-size:19px;margin:0}
+.meta{margin:4px 0 8px;color:#333}
+.meta span{display:inline-block;margin:0 22px 3px 0}
+th:nth-child(2){width:30%}th:nth-child(9){width:17%}
+.leyenda{border:1px solid #888;padding:4px 8px;margin:6px 0 8px;font-size:10.5px}
+table{width:100%;border-collapse:collapse}
+th,td{border:1px solid #999;padding:3px 5px;vertical-align:top;text-align:left}
+thead{display:table-header-group}
+th{background:#ddd;font-size:10px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+tr{break-inside:avoid;page-break-inside:avoid}
+tr.hito td{background:#bbb;font-weight:700;font-size:11.5px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+tr.hito td.f{font-weight:400;white-space:nowrap}
+tr.fin td{color:#555;background:#f2f2f2;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+td small{display:block;color:#444;white-space:pre-line}
+abbr{text-decoration:none;display:inline-block;margin-right:6px;white-space:nowrap}
+.n{text-align:right;white-space:nowrap}
+.chk{white-space:nowrap;line-height:1.7}
+.chk span{display:inline-block;margin-right:5px}
+.chk b{text-decoration:underline}
+.nota{min-width:130px;height:34px}
+.w{font-weight:700}
+.acuerdos{margin-top:10px;break-inside:avoid;page-break-inside:avoid}
+.acuerdos div{border-bottom:1px solid #777;height:22px}
+.pie{margin-top:6px;color:#555;font-size:10px}
+.btn{position:fixed;right:14px;top:10px;font:inherit;padding:6px 12px;cursor:pointer}
+@media print{body{background:#fff}.pagina{max-width:none;margin:0;padding:0}.btn{display:none}}
+"""
+
+
+def generar_imprimible_html(port, proys, corte, reporte, nombres, eq):
+    tams = list(eq["dias"])
+    leyenda = " · ".join(f"<b>{t}</b> = {fmt_n(eq['dias'][t])} d / {fmt_n(eq['puntos'].get(t, 0))} pts" for t in tams)
+    pags = ""
+    for p in proys:
+        filas = ""
+        for h in p["hitos"]:
+            txt, _ = ESTADOS_HITO[h["estado"]]
+            ini_h = h["fecha_inicio"] or h["inicio_est"]
+            pre = f"Inicio {fmt_f(ini_h)} · " if ini_h else ""
+            if h["estado"] == "terminado":
+                info = f"{pre}Comprometido {fmt_f(h['fecha_hito'])} · Terminado"
+            else:
+                b = "" if h["brecha"] is None else f" ({h['brecha']:+d} d hábiles)"
+                info = f"{pre}Comprometido {fmt_f(h['fecha_hito'])} · cierre estimado {fmt_f(h['cierre'])}{b} · {txt}"
+            filas += (f'<tr class="hito"><td colspan="6">{e(h["nombre"])} <span style="font-weight:400">— {e(info)}</span></td>'
+                      f'<td colspan="3" class="f">Fecha corregida: ____ / ____ / ________</td></tr>')
+            for i, t in enumerate(h["tareas"], 1):
+                hecho = t["av"] >= 1
+                det = f"<small>{e(t['detalle'])}</small>" if t["detalle"] and not hecho else ""
+                if t["tam"] in eq["dias"]:
+                    tam = f'<span class="w">{e(t["tam"])}</span><br>{fmt_n(t["dias"])} d · {fmt_n(t["pts"])} pts'
+                else:
+                    tam = '<span class="w">⚠ sin estimar</span>'
+                est = f'{e(t["estado"])}<br><span class="w">{av_txt(t)}</span>'
+                if not hecho and t["ini"]:
+                    fechas = f'{fmt_f(t["ini"])}<br>{fmt_f(t["fin"])}'
+                else:
+                    fechas = "—"
+                if hecho:
+                    ctl = f'<td colspan="3" style="text-align:center">{"Cancelada" if t["cancelada"] else "Finalizada"}</td>'
+                else:
+                    av = "".join(f'<span>☐ {v}</span>' for v in (0, 25, 50, 75, 100))
+                    nt = "".join(f'<span>☐ {x}</span>' for x in tams)
+                    ctl = (f'<td class="chk">{av}</td><td class="chk">{nt}</td><td class="nota"></td>')
+                filas += (f'<tr class="{"fin" if hecho else ""}"><td class="n">{i}</td><td><b>{e(t["wb"])}</b>{det}</td>'
+                          f'<td>{recursos_ded_html(t, nombres)}</td><td>{tam}</td><td>{est}</td><td>{fechas}</td>{ctl}</tr>')
+        pags += f"""<section class="pagina">
+<h1>{e(p['nombre'])} · seguimiento de tareas</h1>
+<div class="meta"><span>Fecha de corte: <b>{fmt_f(corte)}</b></span><span>Avance ponderado: <b>{p['avance'] * 100:.0f}%</b></span>
+<span>Tareas pendientes: <b>{p['n_pend']}</b> de {p['n_tareas']}</span><span>Reunión con: ____________________</span><span>Fecha: ____ / ____ / ________</span></div>
+<div class="leyenda">Equivalencias de tamaño: {leyenda}. Marca el avance real y, si corresponde, el nuevo tamaño; anota el motivo en Notas.</div>
+<table><thead><tr><th>#</th><th>Tarea</th><th>Recursos (dedicación)</th><th>Tamaño actual</th><th>Estado · avance actual</th>
+<th>Inicio / fin estimado</th><th>Avance real</th><th>Nuevo tamaño</th><th>Notas</th></tr></thead><tbody>{filas}</tbody></table>
+<div class="acuerdos"><b>Acuerdos y decisiones</b><div></div><div></div><div></div></div>
+<p class="pie">{e(port.get('nombre', ''))} · {e(p['nombre'])} · corte {fmt_f(corte)} · impreso {fmt_f(reporte)}. Actualiza tamaño, avance y estado en 02_milestones.yml y vuelve a generar el reporte.</p>
+</section>"""
+    return f"""<!DOCTYPE html><html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>Seguimiento de tareas · {e(port.get('nombre', ''))}</title>
+<style>{CSS_PRINT}</style></head><body><button class="btn" onclick="window.print()">Imprimir</button>{pags}</body></html>"""
+
+
 # ───────────────────────────── main ─────────────────────────────
+def prioridad_de(carpeta):
+    r = sorted(glob.glob(os.path.join(carpeta, "01_proyecto*.yml")))
+    pr = (cargar(r[0]).get("proyecto") or {}).get("prioridad") if r else None
+    return pr if isinstance(pr, (int, float)) else 99
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[1])
     ap.add_argument("--raiz", default=os.path.dirname(os.path.abspath(__file__)))
     ap.add_argument("--corte", help="fecha de corte dd/mm/aaaa (por defecto la de 00_portafolio.yml o hoy)")
-    ap.add_argument("--salida", default="reporte_portafolio.html")
+    ap.add_argument("--salida", default="reporte_portafolio.html", help="nombre base de los archivos de salida")
+    ap.add_argument("--capacidad", type=float, default=1.0,
+                    help="capacidad máxima por persona y día para programar (1.0 = 100%%; 1.5 permite hasta 150%%)")
+    ap.add_argument("--dir-salida", help="directorio donde se escriben los reportes (se crea si no existe; por defecto la raíz)")
     a = ap.parse_args()
+    global CAPACIDAD
+    CAPACIDAD = a.capacidad
 
     plan = cargar(os.path.join(a.raiz, "00_planificacion.yml"))
     port = cargar(os.path.join(a.raiz, "00_portafolio.yml"))
@@ -781,18 +942,24 @@ def main():
                       and glob.glob(os.path.join(d, "*milestones*.yml")))
     if not carpetas:
         sys.exit(f"No encontré carpetas de proyecto con *milestones*.yml en {a.raiz}")
-    proys = sorted((cargar_proyecto(c, eq, recursos, corte, feriados, indisp) for c in carpetas),
+    ocup = {}  # capacidad ya usada por persona y día, compartida entre proyectos
+    carpetas.sort(key=lambda c: (prioridad_de(c), os.path.basename(c)))
+    proys = sorted((cargar_proyecto(c, eq, recursos, corte, feriados, indisp, ocup) for c in carpetas),
                    key=lambda p: (p["prioridad"] if isinstance(p["prioridad"], (int, float)) else 99, p["nombre"]))
 
-    salida = a.salida if os.path.isabs(a.salida) else os.path.join(a.raiz, a.salida)
+    destino = os.path.abspath(a.dir_salida) if a.dir_salida else a.raiz
+    os.makedirs(destino, exist_ok=True)
+    salida = a.salida if os.path.isabs(a.salida) else os.path.join(destino, a.salida)
     base = os.path.splitext(salida)[0]
     with open(salida, "w", encoding="utf-8") as f:
         f.write(generar_html(port, proys, corte, reporte, recursos, os.path.basename(base) + "_recursos.html"))
     with open(base + "_recursos.html", "w", encoding="utf-8") as f:
         f.write(generar_recursos_html(port, proys, corte, reporte, recursos, roles, feriados, indisp, os.path.basename(salida)))
+    with open(base + "_imprimible.html", "w", encoding="utf-8") as f:
+        f.write(generar_imprimible_html(port, proys, corte, reporte, recursos, eq))
     with open(os.path.splitext(salida)[0] + ".md", "w", encoding="utf-8") as f:
         f.write(generar_md(port, proys, corte))
-    print(f"{len(proys)} proyecto(s) · corte {fmt_f(corte)}\n→ {salida}\n→ {base}_recursos.html\n→ {base}.md")
+    print(f"{len(proys)} proyecto(s) · corte {fmt_f(corte)}\n→ {salida}\n→ {base}_recursos.html\n→ {base}_imprimible.html\n→ {base}.md")
 
 
 if __name__ == "__main__":

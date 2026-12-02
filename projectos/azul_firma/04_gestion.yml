@@ -1,0 +1,61 @@
+# 05_gestion.yml — Riesgos, stoppers, decisiones y próximos pasos
+# Alimenta: "Riesgos", "Mapa de riesgos", "Stoppers", "Decisiones clave",
+#           "Decisiones que destraban stoppers" y "Próximos pasos".
+#
+# Lo calculable se genera solo, así los números nunca quedan desactualizados:
+#   * riesgos con "auto": el texto sale de 03_milestones.yml. Si ya no hay casos, el riesgo se omite.
+#       auto: sin_estimar | alta_incertidumbre | concentracion_carga
+#     (o escribe "riesgo:" con texto propio). Nivel y mapa = probabilidad × impacto.
+#   * stoppers: cada tarea pausada aparece aunque no esté aquí; "hito" se toma de la tarea.
+#   * stopper crítico: el marcado con critico: true (o el único); su consecuencia es
+#     impacto_si_no_se_resuelve.
+#   * próximos pasos: si queda vacío, salen de las tareas en curso y de las decisiones.
+# Los ids R1.., S1.., D1.. del reporte se renumeran solos; aquí S y D solo sirven para enlazar.
+
+riesgos:
+  - auto: alta_incertidumbre
+    probabilidad: ""          # baja | media | alta
+    impacto: ""               # bajo | medio | alto
+    mitigacion: ""
+    responsable: ""
+  - auto: sin_estimar
+    probabilidad: ""
+    impacto: ""
+    mitigacion: ""
+    responsable: ""
+  - auto: concentracion_carga
+    probabilidad: ""
+    impacto: ""
+    mitigacion: ""
+    responsable: ""
+
+stoppers:
+  - id: S1
+    wb: Módulos de administración de proyectos   # tarea pausada; confirmar motivo
+    stopper: ""
+    desde: ""                  # dd/mm/aaaa
+    impacto_si_no_se_resuelve: ""
+    quien_lo_destraba: ""
+    fecha_limite: ""
+    decision_que_lo_resuelve: D1
+    critico: true              # opcional si hay un solo stopper
+
+decisiones:
+  - id: D1
+    decision: ""
+    opciones:
+      - "A) "
+      - "B) "
+    recomendacion: ""
+    decide: ""
+    fecha_limite: ""
+    si_no_se_decide: ""
+    responsable: ""
+
+# lo_que_pedimos_hoy: ""       # vacío = "aprobación de D1, D2…"
+
+proximos_pasos: []
+# proximos_pasos:
+#   - accion: ""
+#     responsable: ""
+#     fecha: ""

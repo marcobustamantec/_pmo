@@ -3,8 +3,8 @@ proyecto:
   prioridad: 1
   entregas:
     - hito: Prueba de concepto muestreo
-      descripcion: "Prueba conceptual del f proceso de muestreo, incluyendo validaciones funcionales de la aplicación"
-      fecha_comprometida: 15/01/2027
+      descripcion: "Prueba conceptual del flujo proceso de muestreo, incluyendo validaciones funcionales de la aplicación"
+      fecha_comprometida: 29/01/2027
       tareas:
         - wb: Mejoras formulario dinámico web/app
           tamaño: L
@@ -33,8 +33,8 @@ proyecto:
               dedicación: 1
               asignado: CG
           incertidumbre: alta
-          estado: backlog
-          avance: 0
+          estado: wip
+          avance: 0.5
 
         - wb: Implementar en app soporte caché offline de listados de datos
           tamaño: M
@@ -43,24 +43,14 @@ proyecto:
               dedicación: 1
               asignado: CG
           incertidumbre: media
-          estado: backlog
-          avance: 0
+          estado: wip
+          avance: 0.25
 
     - hito: Operación base muestreo
       descripcion: "Ciclo completo del proceso de muestreo, incluyendo aplicaciones satélites"
-      fecha_comprometida: 15/02/2027
+      fecha_comprometida: 12/03/2027
       tareas:
-        - wb: Creación monitor de frecuencias
-          tamaño: L
-          recursos:
-            - perfil: fullstack
-              dedicación: 1
-              asignado: CG
-          incertidumbre: alta
-          estado: backlog
-          avance: 0
-
-        - wb: Ajustes/recrear al mantenedor de plantas
+        - wb: Ajustes/recrear el mantenedor de plantas
           tamaño: M
           recursos:
             - perfil: fullstack
@@ -72,10 +62,16 @@ proyecto:
 
         - wb: Integración de guías de despacho
           tamaño: M
-          asignado: [CG]
+          detalles:
+            - Integración para capturar data del cliente
+            - (empezada) Controles especiales para el formulario que lee guía en la boleta
+          recursos:
+            - perfil: fullstack
+              dedicación: 1
+              asignado: CG
           incertidumbre: alta
-          estado: backlog
-          avance: 0
+          estado: pausado
+          avance: 0.25
 
         - wb: Incorporación del estado "Pérdida por Laboratorio”
           tamaño: M
@@ -88,18 +84,19 @@ proyecto:
           avance: 0
 
         - wb: Actualización de ID obras de hormigones por convivencia con sol
-          tamaño: M
+          tamaño: S
           recursos:
             - perfil: fullstack
               dedicación: 1
-              asignado: CG
+              asignado: EM
           incertidumbre: alta
           estado: backlog
           avance: 0
 
     - hito: Ciclo completo muestreo (retiros)
       descripcion: "Ciclo completo del proceso de muestreo y retiro"
-      fecha_comprometida: 26/02/2027
+      fecha_inicio: 01/12/2026
+      fecha_comprometida: 30/04/2027
       tareas:
         - wb: Implementar nuevo proceso de retiro
           tamaño: XL
@@ -107,26 +104,29 @@ proyecto:
             - perfil: fullstack
               dedicación: 1
               asignado: RS
-            - perfil: funcional
-              dedicación: 0.4
-              asignado: CG
           incertidumbre: alta
           estado: wip
-          avance: 0.1
+          avance: 0.2
 
         - wb: Migración APP retiro
           tamaño: L
+          inicio_estimado: 15/02/2027
           recursos:
             - perfil: fullstack
               dedicación: 1
               asignado: RS
+            - perfil: fullstack
+              dedicación: 1
+              asignado: CG
           incertidumbre: alta
           estado: backlog
           avance: 0
 
     - hito: Integraciones muestreo
       descripcion: "Operación de muestreo integrado con aplicaciones operacionales"
+      fecha_inicio: 04/01/2027
       fecha_comprometida: 26/02/2027
+
       tareas:
         - wb: Ajustar/recrear integración ondemand de clientes
           tamaño: S
@@ -170,8 +170,19 @@ proyecto:
 
     - hito: Mejora evolutiva muestreo
       descripcion: "Ciclo completo del proceso de muestreo y retiro"
-      fecha_comprometida: 26/02/2027
+      fecha_inicio: 03/05/2027
+      fecha_comprometida: 02/06/2027
       tareas:
+        - wb: Creación monitor de frecuencias
+          tamaño: L
+          recursos:
+            - perfil: fullstack
+              dedicación: 1
+              asignado: CG
+          incertidumbre: alta
+          estado: backlog
+          avance: 0
+
         - wb: Migración de información base de mantenedores
           tamaño: S
           recursos:
