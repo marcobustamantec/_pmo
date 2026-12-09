@@ -1,0 +1,32 @@
+# 04_alcance.yml — Supuestos y límites
+# Alimenta: "supuestos y fuera de alcance" y "qué podemos hacer y qué no podemos hacer".
+#
+# Se generan solos:
+#   Definiciones: "Hito terminado", "Tamaño de tarea (puntos · días)" y "Avance (%)".
+#                 (aquí solo agrega o reemplaza por "termino")
+#   Podemos hacer: un renglón por hito terminado (capacidad = descripción del hito).
+#   No podemos hacer: un renglón por tarea pausada (motivo = el stopper registrado en 05_gestion.yml).
+# "hito" debe ser el nombre exacto del hito en 03_milestones.yml.
+
+supuestos:
+  - supuesto: "La integración con LIMS se mantiene estable"   # sugerido por hitos Piloto / Control de cambios; confirmar
+    si_no_se_cumple: ""
+
+definiciones: []
+# definiciones:
+#   - termino: "Hito terminado"
+#     definicion: "Criterio de aceptación propio"
+
+fuera_de_alcance: []
+
+# Opcional: complementa lo generado (condición, o capacidad con otro texto)
+podemos_hacer:
+  - hito: Piloto
+    condicion: ""
+  - hito: Release Áridos/ Químicos
+    condicion: ""
+
+no_podemos_hacer:
+  - hito: Release Sensores     # hoy tiene una tarea pausada
+    motivo: ""                 # vacío = se usa el stopper (alcance | presupuesto | plazo | técnico)
+    alternativa: ""

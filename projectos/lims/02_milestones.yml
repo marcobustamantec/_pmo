@@ -1,0 +1,85 @@
+proyecto:
+  nombre: Proyecto LIMS
+  prioridad: 1
+  entregas:
+    - hito: Mejora continua para sincronización con otras plataformas idiem
+      descripcion: Desarrollos transversales a laboratorios para la correcta sincronización con Capa 2
+      fecha_inicio: 07/12/2026
+      fecha_comprometida: 04/01/2027
+      tareas:
+        - wb: API UpdateLIMSProjects
+          descripcion: API de actualización de cambios de información de proyectos SOL modificados en LIMS
+          detalles:
+            - "[ ] Definición funcional (trigger)"
+            - "[ ] POC cementos"
+            - "[ ] Transversal"
+            - "[ ] EndPoint Capa 2"
+            - "[ ] Endpoint SOL"
+          tamaño: L
+          recursos:
+            - perfil: LIMS
+              dedicación: 0.5
+              asignado: IV
+            - perfil: LIMS
+              dedicación: 0.5
+              asignado: MA
+            - perfil: backend SOL
+              dedicación:
+              asignado: ???
+          incertidumbre: alta
+          estado: backlog
+          avance: 0
+        - wb: Rutina de actualización de ensayos masiva
+          descripcion: "Rutina de normalización de ensayos ya realizados que se encuentran en estado 'Proyecto cerrado'"
+          detalles:
+            - "[ ] Definición funcional"
+            - "[ ] Construcción de la rutina"
+            - "[ ] Ejecución por paquetes de ensayo para evitar saturación de sistemas"
+          tamaño: M
+          recursos:
+            - perfil: LIMS
+              dedicación: 0.25
+              asignado: IV
+            - perfil: LIMS
+              dedicación: 0.25
+              asignado: MA
+          incertidumbre: alta
+          estado: backlog
+          avance: 0
+        - wb: Ajuste de protocolo de autorización de ensayos para visualización en plataforma
+          descripcion: "Propuesta inicial: Generar restricción en sistema al momento de liberar el documento"
+          detalles:
+            - "[ ] Validación funcional con División (MARCO)"
+            - "[ ] Construcción de la rutina"
+            - "[ ] Ejecución por paquetes de ensayo para evitar saturación de sistemas"
+          tamaño: S
+          recursos:
+            - perfil: LIMS
+              dedicación: 0.25
+              asignado: IV
+            - perfil: LIMS
+              dedicación: 0.25
+              asignado: MA
+          incertidumbre: alta
+          estado: backlog
+          avance: 0
+        - wb: API UpdateLIMSsamples
+          descripcion: API de actualización de cambios de información de muestras SOL modificados en LIMS
+          detalles:
+            - "[ ] Definición funcional (trigger)"
+            - "[ ] EndPoint Capa 2"
+            - "[ ] Endpoint SOL"
+          tamaño: L
+          recursos:
+            - perfil: LIMS
+              dedicación: 0.5
+              asignado: IV
+            - perfil: LIMS
+              dedicación: 0.5
+              asignado: MA
+            - perfil: backend SOL
+              dedicación:
+              asignado: ???
+          incertidumbre: alta
+          estado: backlog
+          avance: 0        -
