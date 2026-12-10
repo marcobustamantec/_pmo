@@ -33,10 +33,11 @@ Modelo de recursos (02_milestones): cada tarea trae  recursos: [{perfil, dedicac
     esa duración. Esfuerzo de una persona = días × dedicación (días-persona).
   * Se sigue aceptando el formato antiguo  asignado: [DG, OS]  (se asume dedicación 1).
 
-Genera cuatro archivos: reporte_portafolio.html (por proyecto), reporte_portafolio_recursos.html
+Genera cinco archivos: reporte_portafolio.html (por proyecto), reporte_portafolio_recursos.html
 (recurso a recurso: tareas por proyecto, carga mensual y esperas),
 reporte_portafolio_imprimible.html (hoja de trabajo para revisar tareas con cada líder, A4
-horizontal, un proyecto por página) y reporte_portafolio.md.
+horizontal, un proyecto por página), reporte_portafolio_usuarios.html (una hoja por persona con
+sus tareas de todos los proyectos, para entregar a cada usuario) y reporte_portafolio.md.
 
 Fechas de inicio (opcionales): en un hito, fecha_inicio = no empiezan antes de ese día; en una
 tarea, inicio_estimado = ídem. El cálculo respeta esas fechas como mínimo. En la Gantt, el plan
@@ -53,7 +54,7 @@ Uso:
     python dashboard_portafolio.py --raiz ruta/portafolio --corte 01/12/2026
     python dashboard_portafolio.py --dir-salida ruta/reportes
     python dashboard_portafolio.py --capacidad 1.5     # permite programar hasta 150% por persona
-Salida: los cuatro archivos en la raíz, o en --dir-salida (se crea si no existe).
+Salida: los cinco archivos en la raíz, o en --dir-salida (se crea si no existe).
 --salida cambia el nombre base (por defecto reporte_portafolio.html).
 """
 import argparse
@@ -906,6 +907,86 @@ def generar_imprimible_html(port, proys, corte, reporte, nombres, eq):
 <style>{CSS_PRINT}</style></head><body><button class="btn" onclick="window.print()">Imprimir</button>{pags}</body></html>"""
 
 
+# ───────────────────────────── imprimible por usuario ─────────────────────────────
+CSS_USU = """
+h2.pers{font-size:13px;margin:12px 0 4px;border-bottom:2px solid #111;padding-bottom:2px}
+.cab{display:flex;justify-content:space-between;align-items:flex-end}
+.caja{display:inline-block;width:13px;height:13px;border:1.5px solid #111;vertical-align:middle}
+td.c{text-align:center}
+.pagina table{table-layout:fixed}
+.chk{white-space:normal}
+th:nth-child(1){width:3%}th:nth-child(2){width:9%}th:nth-child(3){width:22%}th:nth-child(4){width:7%}th:nth-child(5){width:6%}
+th:nth-child(6){width:9%}th:nth-child(7){width:10%}th:nth-child(8){width:9%}th:nth-child(9){width:7%}th:nth-child(10){width:8%}th:nth-child(11){width:10%}
+.ale{color:#111;font-weight:700}
+"""
+
+
+def fila_usuario(a, r, feriados):
+    p, h, t, x = a["p"], a["h"], a["t"], a["x"]
+    otros = ", ".join(f'{e(y["asignado"])} {y["ded"] * 100:.0f}%' for y in t["recursos"] if y["asignado"] != r) or "—"
+    if t["dias"] is not None:
+        dur = f'<b>{e(t["tam"])}</b> · {fmt_n(t["dias"])} d<small>{fmt_n(t["pend_dias"] * x["ded"])} d-pers. pend.</small>'
+    else:
+        dur = '<b>⚠ sin estimar</b>'
+    if t["ini"]:
+        fechas = f'{fmt_f(t["ini"])}<br>{fmt_f(t["fin"])}'
+        if t["espera_rec"]:
+            fechas += f'<small>espera {t["espera_rec"]} d (recurso ocupado)</small>'
+    else:
+        fechas = "sin fecha"
+    atraso = ""
+    if t["fin"] and h["fecha_hito"]:
+        b = dias_habiles(h["fecha_hito"], t["fin"], feriados)
+        if b > 0:
+            atraso = f'<small class="ale">⚠ termina {b} d hábiles después del hito</small>'
+    det = f"<small>{e(t['detalle'])}</small>" if t["detalle"] else ""
+    av = "".join(f"<span>☐ {v}</span>" for v in (0, 25, 50, 75, 100))
+    return (f'<tr><td class="c"><span class="caja"></span></td><td><b>{e(p["nombre"])}</b><small>{e(h["nombre"])}</small></td>'
+            f'<td><b>{e(t["wb"])}</b>{det}</td><td>{x["ded"] * 100:.0f}%<small>{e(x["perfil"] or "—")}</small></td>'
+            f'<td>{otros}</td><td>{dur}</td><td>{fechas}</td><td class="n">{fmt_f(h["fecha_hito"])}{atraso}</td>'
+            f'<td>{e(t["estado"])}<br><b>{av_txt(t)}</b></td><td class="chk">{av}</td><td class="nota"></td></tr>')
+
+
+CAB_USU = ["✔", "Proyecto · hito", "Tarea", "Mi dedicación · perfil", "Con", "Duración", "Inicio / fin estimado",
+           "Hito comprometido", "Estado · avance", "Avance real", "Notas / bloqueos"]
+
+
+def generar_usuarios_html(port, proys, corte, reporte, nombres, roles, feriados, indisp):
+    filas, _ = carga_diaria(proys, feriados, indisp)
+    limite = corte + timedelta(days=30)
+    pags = ""
+    for r in sorted(filas, key=lambda r: (nombres.get(r, r))):
+        pend = sorted((a for a in filas[r] if a["t"]["av"] < 1), key=lambda a: (a["t"]["ini"] or date.max, a["p"]["nombre"]))
+        if not pend:
+            continue
+        hechas = sum(1 for a in filas[r] if a["t"]["av"] >= 1 and not a["t"]["cancelada"])
+        pronto = [a for a in pend if a["t"]["ini"] and a["t"]["ini"] <= limite]
+        luego = [a for a in pend if a not in pronto]
+        dpers = sum(a["t"]["pend_dias"] * a["x"]["ded"] for a in pend)
+        aus = "; ".join(f"{fmt_f(a)}–{fmt_f(b)}" for a, b in indisp.get(r, []) if b >= corte)
+        proyectos = sorted({a["p"]["nombre"] for a in pend})
+
+        def bloque(titulo, lst):
+            if not lst:
+                return ""
+            return (f'<h2 class="pers">{titulo}</h2><table><thead><tr>' + "".join(f"<th>{c}</th>" for c in CAB_USU) +
+                    "</tr></thead><tbody>" + "".join(fila_usuario(a, r, feriados) for a in lst) + "</tbody></table>")
+        pags += f"""<section class="pagina">
+<div class="cab"><h1>{e(nombres.get(r, r))} ({e(r)}) · mis tareas</h1><span>{e(roles.get(r, ""))}</span></div>
+<div class="meta"><span>Fecha de corte: <b>{fmt_f(corte)}</b></span><span>Tareas pendientes: <b>{len(pend)}</b></span>
+<span>Carga pendiente: <b>{fmt_n(dpers)}</b> días-persona</span><span>Proyectos: <b>{e(", ".join(proyectos))}</b></span>
+<span>Finalizadas: {hechas}</span>{f"<span>Ausencias: {e(aus)}</span>" if aus else ""}</div>
+{bloque("Próximos 30 días (hasta " + fmt_f(limite) + ")", pronto)}
+{bloque("Más adelante", luego)}
+<div class="acuerdos"><b>Compromisos y apoyo que necesito</b><div></div><div></div><div></div></div>
+<p class="pie">{e(port.get('nombre', ''))} · {e(nombres.get(r, r))} · corte {fmt_f(corte)} · impreso {fmt_f(reporte)}.
+Las fechas son estimadas: tamaño, dedicación y capacidad libre de cada persona, en el orden de prioridad del portafolio.</p>
+</section>"""
+    return f"""<!DOCTYPE html><html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>Tareas por persona · {e(port.get('nombre', ''))}</title>
+<style>{CSS_PRINT}{CSS_USU}</style></head><body><button class="btn" onclick="window.print()">Imprimir</button>{pags}</body></html>"""
+
+
 # ───────────────────────────── main ─────────────────────────────
 def prioridad_de(carpeta):
     r = sorted(glob.glob(os.path.join(carpeta, "01_proyecto*.yml")))
@@ -955,11 +1036,13 @@ def main():
         f.write(generar_html(port, proys, corte, reporte, recursos, os.path.basename(base) + "_recursos.html"))
     with open(base + "_recursos.html", "w", encoding="utf-8") as f:
         f.write(generar_recursos_html(port, proys, corte, reporte, recursos, roles, feriados, indisp, os.path.basename(salida)))
+    with open(base + "_usuarios.html", "w", encoding="utf-8") as f:
+        f.write(generar_usuarios_html(port, proys, corte, reporte, recursos, roles, feriados, indisp))
     with open(base + "_imprimible.html", "w", encoding="utf-8") as f:
         f.write(generar_imprimible_html(port, proys, corte, reporte, recursos, eq))
     with open(os.path.splitext(salida)[0] + ".md", "w", encoding="utf-8") as f:
         f.write(generar_md(port, proys, corte))
-    print(f"{len(proys)} proyecto(s) · corte {fmt_f(corte)}\n→ {salida}\n→ {base}_recursos.html\n→ {base}_imprimible.html\n→ {base}.md")
+    print(f"{len(proys)} proyecto(s) · corte {fmt_f(corte)}\n→ {salida}\n→ {base}_recursos.html\n→ {base}_imprimible.html\n→ {base}_usuarios.html\n→ {base}.md")
 
 
 if __name__ == "__main__":
