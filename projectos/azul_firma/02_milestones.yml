@@ -1,7 +1,8 @@
 proyecto:
-  nombre: Firmador Azul
+  nombre: Migración firmador Azul
+  prioridad: 1
   entregas:
-    - hito: Blueprint Firmador
+    - hito: PlandBlueprint Firmador
       tareas:
         - wb: Modelo de datos y arquitectura
           tamaño: M
