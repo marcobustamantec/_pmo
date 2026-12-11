@@ -1,252 +1,464 @@
 # 02_milestones.yml — Hitos y tareas (fuente de verdad del avance)
-# Alimenta: alcance, qué está / qué no está, puntos, avance %, dificultad, carga por persona
-# y, con las fechas de los hitos, fin estimado, desviación y capacidad.
 #
-# Por hito:   hito, descripcion, fecha_comprometida (dd/mm/aaaa)
-# Por tarea:  wb, detalle (opcional), tamaño (XS|S|M|L|XL|XXL; vacío = sin estimar),
-#             asignado (iniciales de 02_equipo.yml), incertidumbre (baja|media|alta),
-#             estado (finalizado|wip|pausado|backlog),
-#             avance (0 a 1; si falta, generar_reporte.py asume 1 en finalizado y 0 en el resto)
-# Equivalencias tamaño → puntos/días: constantes PUNTOS y DIAS de generar_reporte.py.
+# Por hito:   id, nombre, descripcion, fecha_inicio, fecha_comprometida (aaaa-mm-dd)
+# Por tarea:  id, nombre, descripcion,
+#             estimacion   (tamano XS|S|M|L|XL|XXL, esfuerzo_pd, incertidumbre baja|media|alta),
+#             asignaciones (persona = iniciales de 02_equipo.yml, perfil, dedicacion 0 a 1),
+#             actividades  (id, nombre, estado, esfuerzo_pd),
+#             seguimiento  (estado finalizado|wip|pausado|backlog|cancelado, avance 0 a 1)
 
 proyecto:
   nombre: Migración Administrativa Intranet Azul
   prioridad: 2
-  entregas:
-    - hito: Flujo de rendiciones UCO
-      descripcion: "Implementación de un flujo con aprobaciones para la rendición de documentos"
-      fecha_comprometida: 17/11/2026
-      tareas:
-        - wb: Flujo de rendición de boletas
-          tamaño: L
-          recursos:
-            - perfil: backend
-              dedicación: 0.75
-              asignado: SC
-            - perfil: fullstack
-              dedicación: 1
-              asignado: ACC
+
+hitos:
+  - id: H001
+    nombre: Flujo de rendiciones UCO
+    descripcion: >
+      Implementación de un flujo con aprobaciones para la rendición de documentos
+
+    fecha_inicio: null
+    fecha_comprometida: 2026-11-17
+
+    tareas:
+      - id: H001-T01
+        nombre: Flujo de rendición de boletas
+        descripcion: null
+
+        estimacion:
+          tamano: L
+          esfuerzo_pd: null
           incertidumbre: alta
+
+        asignaciones:
+          - persona: SC
+            perfil: backend
+            dedicacion: 0.75
+
+          - persona: ACC
+            perfil: fullstack
+            dedicacion: 1
+
+        actividades: []
+
+        seguimiento:
           estado: finalizado
           avance: 1
 
-        - wb: Flujo de rendición de facturas
-          tamaño: M
-          recursos:
-            - perfil: backend
-              dedicación: 0.75
-              asignado: SC
-            - perfil: fullstack
-              dedicación: 1
-              asignado: ACC
+      - id: H001-T02
+        nombre: Flujo de rendición de facturas
+        descripcion: null
+
+        estimacion:
+          tamano: M
+          esfuerzo_pd: null
           incertidumbre: alta
+
+        asignaciones:
+          - persona: SC
+            perfil: backend
+            dedicacion: 0.75
+
+          - persona: ACC
+            perfil: fullstack
+            dedicacion: 1
+
+        actividades: []
+
+        seguimiento:
           estado: finalizado
           avance: 1
 
-        - wb: Integración rendiciones (informat)
-          tamaño: M
-          recursos:
-            - perfil: integraciones
-              dedicación: 0.25
-              asignado: EM
-            - perfil: integraciones
-              dedicación: 0.5
-              asignado: JP
+      - id: H001-T03
+        nombre: "Integración rendiciones (informat)"
+        descripcion: null
+
+        estimacion:
+          tamano: M
+          esfuerzo_pd: null
           incertidumbre: media
+
+        asignaciones:
+          - persona: EM
+            perfil: integraciones
+            dedicacion: 0.25
+
+          - persona: JP
+            perfil: integraciones
+            dedicacion: 0.5
+
+        actividades: []
+
+        seguimiento:
           estado: wip
           avance: 0.75
 
-    - hito: Flujo de solicitudes UCO
-      descripcion: "Implementación de un flujo con aprobaciones para la solicitud de provisorios"
-      fecha_comprometida: 31/12/2026
-      tareas:
-        - wb: Flujo de solicitud de provisorios
-          tamaño: L
-          recursos:
-            - perfil: backend
-              dedicación: 0.75
-              asignado: SC
-            - perfil: fullstack
-              dedicación: 1
-              asignado: ACC
+  - id: H002
+    nombre: Flujo de solicitudes UCO
+    descripcion: >
+      Implementación de un flujo con aprobaciones para la solicitud de provisorios
+
+    fecha_inicio: null
+    fecha_comprometida: 2026-12-31
+
+    tareas:
+      - id: H002-T01
+        nombre: Flujo de solicitud de provisorios
+        descripcion: null
+
+        estimacion:
+          tamano: L
+          esfuerzo_pd: null
           incertidumbre: alta
-          estado: backend
+
+        asignaciones:
+          - persona: SC
+            perfil: backend
+            dedicacion: 0.75
+
+          - persona: ACC
+            perfil: fullstack
+            dedicacion: 1
+
+        actividades: []
+
+        seguimiento:
+          estado: null  # original: "backend" (valor no válido)
           avance: 0
 
-        - wb: Flujo de solicitud de caja chica
-          tamaño: M
-          recursos:
-            - perfil: backend
-              dedicación: 0.75
-              asignado: SC
-            - perfil: fullstack
-              dedicación: 1
-              asignado: ACC
+      - id: H002-T02
+        nombre: Flujo de solicitud de caja chica
+        descripcion: null
+
+        estimacion:
+          tamano: M
+          esfuerzo_pd: null
           incertidumbre: alta
+
+        asignaciones:
+          - persona: SC
+            perfil: backend
+            dedicacion: 0.75
+
+          - persona: ACC
+            perfil: fullstack
+            dedicacion: 1
+
+        actividades: []
+
+        seguimiento:
           estado: backlog
           avance: 0
 
-    - hito: Migración Control de Gestión
-      descripcion: "Migración de funcionalidades asociadas a procesos de la unidad UCG"
-      tareas:
-        - wb: Presupuesto e imprevistos
-          tamaño: L
-          recursos:
-            - perfil: backend
-              dedicación: 0.75
-              asignado: SC
-            - perfil: fullstack
-              dedicación: 1
-              asignado: ACC
+  - id: H003
+    nombre: Migración Control de Gestión
+    descripcion: >
+      Migración de funcionalidades asociadas a procesos de la unidad UCG
+
+    fecha_inicio: null
+    fecha_comprometida: null
+
+    tareas:
+      - id: H003-T01
+        nombre: Presupuesto e imprevistos
+        descripcion: null
+
+        estimacion:
+          tamano: L
+          esfuerzo_pd: null
           incertidumbre: alta
+
+        asignaciones:
+          - persona: SC
+            perfil: backend
+            dedicacion: 0.75
+
+          - persona: ACC
+            perfil: fullstack
+            dedicacion: 1
+
+        actividades: []
+
+        seguimiento:
           estado: backlog
           avance: 0
 
-        - wb: Provisiones y reversas
-          tamaño: L
-          recursos:
-            - perfil: backend
-              dedicación: 0.75
-              asignado: SC
-            - perfil: fullstack
-              dedicación: 1
-              asignado: ACC
+      - id: H003-T02
+        nombre: Provisiones y reversas
+        descripcion: null
+
+        estimacion:
+          tamano: L
+          esfuerzo_pd: null
           incertidumbre: alta
+
+        asignaciones:
+          - persona: SC
+            perfil: backend
+            dedicacion: 0.75
+
+          - persona: ACC
+            perfil: fullstack
+            dedicacion: 1
+
+        actividades: []
+
+        seguimiento:
           estado: backlog
           avance: 0
 
-        - wb: Traspasos internos
-          tamaño: L
-          recursos:
-            - perfil: backend
-              dedicación: 0.75
-              asignado: SC
-            - perfil: fullstack
-              dedicación: 1
-              asignado: ACC
+      - id: H003-T03
+        nombre: Traspasos internos
+        descripcion: null
+
+        estimacion:
+          tamano: L
+          esfuerzo_pd: null
           incertidumbre: alta
+
+        asignaciones:
+          - persona: SC
+            perfil: backend
+            dedicacion: 0.75
+
+          - persona: ACC
+            perfil: fullstack
+            dedicacion: 1
+
+        actividades: []
+
+        seguimiento:
           estado: backlog
           avance: 0
 
-        - wb: Publicación de Centro de costos IDIEM
-          tamaño: S
-          recursos:
-            - perfil: backend
-              dedicación: 0.75
-              asignado: SC
-            - perfil: fullstack
-              dedicación: 1
-              asignado: ACC
+      - id: H003-T04
+        nombre: Publicación de Centro de costos IDIEM
+        descripcion: null
+
+        estimacion:
+          tamano: S
+          esfuerzo_pd: null
           incertidumbre: baja
+
+        asignaciones:
+          - persona: SC
+            perfil: backend
+            dedicacion: 0.75
+
+          - persona: ACC
+            perfil: fullstack
+            dedicacion: 1
+
+        actividades: []
+
+        seguimiento:
           estado: backlog
           avance: 0
 
-        - wb: Reportes
-          tamaño: S
-          recursos:
-            - perfil: backend
-              dedicación: 0.75
-              asignado: SC
-            - perfil: fullstack
-              dedicación: 1
-              asignado: ACC
+      - id: H003-T05
+        nombre: Reportes
+        descripcion: null
+
+        estimacion:
+          tamano: S
+          esfuerzo_pd: null
           incertidumbre: baja
+
+        asignaciones:
+          - persona: SC
+            perfil: backend
+            dedicacion: 0.75
+
+          - persona: ACC
+            perfil: fullstack
+            dedicacion: 1
+
+        actividades: []
+
+        seguimiento:
           estado: backlog
           avance: 0
 
-    - hito: Asistencia RRHH
-      descripcion: "Migración de funcionalidades para el registro y seguimiento de la asistencia"
-      fecha_comprometida: 29/01/2027
-      tareas:
-        - wb: Solicitud de horas extra RRHH
-          tamaño: M
-          recursos:
-            - perfil: backend
-              dedicación: 0.75
-              asignado: SC
-            - perfil: fullstack
-              dedicación: 1
-              asignado: ACC
+  - id: H004
+    nombre: Asistencia RRHH
+    descripcion: >
+      Migración de funcionalidades para el registro y seguimiento de la asistencia
+
+    fecha_inicio: null
+    fecha_comprometida: 2027-01-29
+
+    tareas:
+      - id: H004-T01
+        nombre: Solicitud de horas extra RRHH
+        descripcion: null
+
+        estimacion:
+          tamano: M
+          esfuerzo_pd: null
           incertidumbre: baja
+
+        asignaciones:
+          - persona: SC
+            perfil: backend
+            dedicacion: 0.75
+
+          - persona: ACC
+            perfil: fullstack
+            dedicacion: 1
+
+        actividades: []
+
+        seguimiento:
           estado: backlog
           avance: 0
 
-        - wb: Modificaciones API Justificaciones (UCampus)
-          tamaño: S
-          recursos:
-            - perfil: integraciones
-              dedicación: 0.25
-              asignado: EM
-            - perfil: integraciones
-              dedicación: 1
-              asignado: JP
+      - id: H004-T02
+        nombre: "Modificaciones API Justificaciones (UCampus)"
+        descripcion: null
+
+        estimacion:
+          tamano: S
+          esfuerzo_pd: null
           incertidumbre: media
+
+        asignaciones:
+          - persona: EM
+            perfil: integraciones
+            dedicacion: 0.25
+
+          - persona: JP
+            perfil: integraciones
+            dedicacion: 1
+
+        actividades: []
+
+        seguimiento:
           estado: backlog
           avance: 0
 
-        - wb: Modificaciones API Omisiones (UCampus)
-          tamaño: M
-          recursos:
-            - perfil: backend
-              dedicación: 0.75
-              asignado: SC
-            - perfil: fullstack
-              dedicación: 1
-              asignado: ACC
+      - id: H004-T03
+        nombre: "Modificaciones API Omisiones (UCampus)"
+        descripcion: null
+
+        estimacion:
+          tamano: M
+          esfuerzo_pd: null
           incertidumbre: media
+
+        asignaciones:
+          - persona: SC
+            perfil: backend
+            dedicacion: 0.75
+
+          - persona: ACC
+            perfil: fullstack
+            dedicacion: 1
+
+        actividades: []
+
+        seguimiento:
           estado: backlog
           avance: 0
 
-        - wb: Migración reloj control (ADI)
-          tamaño: L
-          recursos:
-            - perfil: backend
-              dedicación: 0.75
-              asignado: SC
-            - perfil: fullstack
-              dedicación: 1
-              asignado: ACC
+      - id: H004-T04
+        nombre: "Migración reloj control (ADI)"
+        descripcion: null
+
+        estimacion:
+          tamano: L
+          esfuerzo_pd: null
           incertidumbre: media
+
+        asignaciones:
+          - persona: SC
+            perfil: backend
+            dedicacion: 0.75
+
+          - persona: ACC
+            perfil: fullstack
+            dedicacion: 1
+
+        actividades: []
+
+        seguimiento:
           estado: backlog
           avance: 0
 
-    - hito: Módulos misceláneos
-      tareas:
-        - wb: Emisión de cheques UCO
-          tamaño: M
-          recursos:
-            - perfil: backend
-              dedicación: 0.75
-              asignado: SC
-            - perfil: fullstack
-              dedicación: 1
-              asignado: ACC
+  - id: H005
+    nombre: Módulos misceláneos
+    descripcion: null
+    fecha_inicio: null
+    fecha_comprometida: null
+
+    tareas:
+      - id: H005-T01
+        nombre: Emisión de cheques UCO
+        descripcion: null
+
+        estimacion:
+          tamano: M
+          esfuerzo_pd: null
           incertidumbre: media
+
+        asignaciones:
+          - persona: SC
+            perfil: backend
+            dedicacion: 0.75
+
+          - persona: ACC
+            perfil: fullstack
+            dedicacion: 1
+
+        actividades: []
+
+        seguimiento:
           estado: backlog
           avance: 0
 
-        - wb: Generador números únicos de oficios
-          tamaño: M
-          recursos:
-            - perfil: backend
-              dedicación: 0.75
-              asignado: SC
-            - perfil: fullstack
-              dedicación: 1
-              asignado: ACC
+      - id: H005-T02
+        nombre: Generador números únicos de oficios
+        descripcion: null
+
+        estimacion:
+          tamano: M
+          esfuerzo_pd: null
           incertidumbre: baja
+
+        asignaciones:
+          - persona: SC
+            perfil: backend
+            dedicacion: 0.75
+
+          - persona: ACC
+            perfil: fullstack
+            dedicacion: 1
+
+        actividades: []
+
+        seguimiento:
           estado: backlog
           avance: 0
 
-        - wb: Módulo SST / Licencias de conducir
-          tamaño: L
-          recursos:
-            - perfil: backend
-              dedicación: 0.75
-              asignado: SC
-            - perfil: fullstack
-              dedicación: 1
-              asignado: ACC
+      - id: H005-T03
+        nombre: "Módulo SST / Licencias de conducir"
+        descripcion: null
+
+        estimacion:
+          tamano: L
+          esfuerzo_pd: null
           incertidumbre: alta
+
+        asignaciones:
+          - persona: SC
+            perfil: backend
+            dedicacion: 0.75
+
+          - persona: ACC
+            perfil: fullstack
+            dedicacion: 1
+
+        actividades: []
+
+        seguimiento:
           estado: backlog
           avance: 0

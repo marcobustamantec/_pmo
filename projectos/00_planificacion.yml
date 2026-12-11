@@ -22,10 +22,10 @@ capacidad:
   dias_productivos_mes: 15
 
 feriados:
-  - 07/12/2027
-  - 08/12/2027
-  - 25/12/2026
-  - 01/01/2027
+  - 07-12-2027
+  - 08-12-2027
+  - 25-12-2026
+  - 01-01-2027
 
 # dd/mm/aaaa; se descuentan de los días hábiles (capacidad y desviación)
 
@@ -34,8 +34,8 @@ recursos:
     nombre: "Nicole Sepúlveda"
     rol: Lider
     no_disponible:
-      - inicio: 20/11/2026
-        termino: 11/12/2026
+      - inicio: 20-11-2026
+        termino: 11-12-2026
 
   - funcionario: DG
     nombre: Diego Gonzalez
@@ -49,8 +49,8 @@ recursos:
     nombre: Cristian Gomez
     rol: Lider
     no_disponible:
-      - inicio: 14/12/2026
-        termino: 01/01/2027
+      - inicio: 14-12-2026
+        termino: 01-01-2027
 
   - funcionario: RS
     nombre: Rodolfo Silva
@@ -72,8 +72,8 @@ recursos:
     nombre: Sebastian Conlledo
     rol: Lider
     no_disponible:
-      - inicio: 21/12/2026
-        termino: 01/01/2027
+      - inicio: 21-12-2026
+        termino: 01-01-2027
 
   - funcionario: ACC
     nombre: Andrés Casas-Cordero

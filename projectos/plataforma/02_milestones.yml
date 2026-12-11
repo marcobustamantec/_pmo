@@ -15,7 +15,7 @@ proyecto:
   entregas:
     - hito: Piloto
       descripcion: Fase inicial operativa integrada con LIMS
-      fecha_comprometida: 17/11/2026
+      fecha_comprometida: 17-11-2026
       tareas:
         - wb: Módulo Servicios informes (filtros)
           tamaño: S
@@ -79,7 +79,7 @@ proyecto:
 
     - hito: Release Áridos/ Químicos
       descripcion: Entrega de resultados para los servicios de ensayos áridos y de químicos
-      fecha_comprometida: 17/11/2026
+      fecha_comprometida: 17-11-2026
       tareas:
         - wb: Módulo Resultados (aridos/ químicos) - Muestreo y Ensayos
           tamaño: M
@@ -93,7 +93,7 @@ proyecto:
 
     - hito: Control de cambios Piloto
       descripcion: Mejoras detectadas en la fase de piloto y correcciones de errores
-      fecha_comprometida: 31/12/2026
+      fecha_comprometida: 31-12-2026
       tareas:
         - wb: Mejoras de usabilidad (UX/UI) en módulo resultados
           detalle: |
@@ -173,7 +173,7 @@ proyecto:
 
     - hito: Release Hormigones
       descripcion: Entrega de resultados para los servicios de hormigones
-      fecha_comprometida: 15/01/2027
+      fecha_comprometida: 15-01-2027
       tareas:
         - wb: Migración data (muestreo y samplings > capa 2)
           tamaño: S
@@ -265,7 +265,7 @@ proyecto:
 
     - hito: Release Aceros
       descripcion: Entrega de resultados para los servicios de aceros
-      fecha_comprometida: 15/02/2027
+      fecha_comprometida: 15-02-2027
       tareas:
         - wb: Diseño de interfaces para visualización de muestreo y ensayos
           tamaño: M
@@ -289,7 +289,7 @@ proyecto:
 
     - hito: Release Sensores
       descripcion: Migración de plataforma de visualización y procesamiento de datos de sensores
-      fecha_comprometida: 15/03/2027
+      fecha_comprometida: 15-03-2027
       tareas:
         - wb: Módulos de administracón
           detalle: |
@@ -321,7 +321,7 @@ proyecto:
 
     - hito: Release Geotecnia
       descripcion: Entrega de resultados para los servicios de geotecnia
-      fecha_comprometida: 15/05/2027
+      fecha_comprometida: 15-05-2027
       tareas:
         - wb: Diseño de interfaces para visualización de muestreo y ensayos (suelos)
           tamaño: M
@@ -348,7 +348,7 @@ proyecto:
 
     - hito: UX UI Agencia
       descripcion: Implementación de mejoras en la experiencia de usuario y la interfaz de usuario con diseños de agencia de comunicaciones
-      fecha_comprometida: 15/05/2027
+      fecha_comprometida: 15-05-2027
       tareas:
         - wb: Ajustes UX UI
           tamaño: L
@@ -368,7 +368,7 @@ proyecto:
 
     - hito: Mejoras evolutivas plataforma
       descripcion: Implementación de mejoras evolutivas en la plataforma de acuerdo a nuevas necesidades detectadas.
-      fecha_comprometida: 15/09/2027
+      fecha_comprometida: 15-09-2027
       tareas:
         - wb: Dashboards
           detalle:
@@ -393,7 +393,7 @@ proyecto:
 
     - hito: Release Sensores mejora continua
       descripcion: Implementación de mejoras en la plataforma de sensores de manera continua
-      fecha_comprometida: 15/11/2027
+      fecha_comprometida: 15-11-2027
       tareas:
         - wb: Mejora continua (nuevas alertas y nuevas funcionalidades)
           tamaño: M

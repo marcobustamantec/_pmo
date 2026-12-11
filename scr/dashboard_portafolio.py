@@ -27,7 +27,14 @@ Cómo se calcula:
     consume capacidad ese día. Una tarea avanza un día si al menos una de sus personas está
     disponible y las presentes tienen capacidad; si no, espera.
 
-Modelo de recursos (02_milestones): cada tarea trae  recursos: [{perfil, dedicación, asignado}].
+Formato de 02_milestones (nuevo): raíz con «proyecto» y «hitos». Cada hito: id, nombre, descripcion,
+fecha_inicio, fecha_comprometida. Cada tarea: id, nombre, estimacion {tamano, esfuerzo_pd,
+incertidumbre, inicio_estimado}, asignaciones [{persona, perfil, dedicacion}], actividades
+[{id, nombre, estado, esfuerzo_pd}] y seguimiento {estado, avance}. Una asignación con persona
+null es una plaza por cubrir (no consume capacidad). El formato antiguo (proyecto.entregas con
+hito/wb/tamaño/recursos) se sigue leyendo.
+
+Modelo de recursos (formato antiguo): cada tarea trae  recursos: [{perfil, dedicación, asignado}].
   * El tamaño de la tarea define su DURACIÓN en días (equivalencia de 00_planificacion.yml).
   * La dedicación (0–1) es la fracción de la jornada que cada persona le dedica durante
     esa duración. Esfuerzo de una persona = días × dedicación (días-persona).
@@ -51,7 +58,7 @@ estimado · Tareas · Carga pendiente por persona.
 
 Uso:
     python dashboard_portafolio.py
-    python dashboard_portafolio.py --raiz ruta/portafolio --corte 01/12/2026
+    python dashboard_portafolio.py --raiz ruta/portafolio --corte 01-12-2026
     python dashboard_portafolio.py --dir-salida ruta/reportes
     python dashboard_portafolio.py --capacidad 1.5     # permite programar hasta 150% por persona
 Salida: los cinco archivos en la raíz, o en --dir-salida (se crea si no existe).
@@ -156,6 +163,23 @@ def lista(v):
 
 
 # ───────────────────────────── lectura y cálculo ─────────────────────────────
+def texto(v):
+    """Texto limpio de un campo YAML (None → vacío; los bloques > y | pierden el salto final)."""
+    return "" if v is None else str(v).strip()
+
+
+def detalle_de(t):
+    """Detalle de una tarea. Formato nuevo: lista «actividades»; formato antiguo: «detalle(s)»."""
+    acts = t.get("actividades")
+    if acts:
+        marca = {"finalizado": " ✔", "wip": " (en curso)"}
+        return "\n".join(
+            f"- {texto(a.get('nombre'))}{marca.get(texto(a.get('estado')).lower(), '')}" if isinstance(a, dict) else f"- {a}"
+            for a in acts)
+    det = t.get("detalle", t.get("detalles"))
+    return "\n".join(str(x) for x in det) if isinstance(det, list) else texto(det)
+
+
 def leer_equivalencias(plan):
     eq = {"dias": {}, "puntos": {}}
     raw = plan.get("equivalencia", [])
@@ -221,7 +245,10 @@ def cargar_proyecto(carpeta, eq, recursos, corte, feriados, indisp, ocup):
         return cargar(r[0]) if r else {}
 
     info = uno("01_proyecto*.yml").get("proyecto", {}) or {}
-    ms = uno("*milestones*.yml").get("proyecto", {}) or {}
+    raw_ms = uno("*milestones*.yml")
+    ms = raw_ms.get("proyecto", {}) or {}
+    # formato nuevo: «hitos» en la raíz; formato antiguo: «proyecto.entregas»
+    hitos_src = raw_ms.get("hitos") or ms.get("entregas") or []
     alcance = uno("03_alcance*.yml")
     gestion = uno("04_gestion*.yml")
     avisos, legacy, sin_estado = [], [], []
@@ -229,7 +256,7 @@ def cargar_proyecto(carpeta, eq, recursos, corte, feriados, indisp, ocup):
     p = {
         "carpeta": os.path.basename(carpeta),
         "nombre": info.get("nombre") or ms.get("nombre") or os.path.basename(carpeta),
-        "prioridad": info.get("prioridad", ms.get("prioridad", 99)),
+        "prioridad": next((x for x in (info.get("prioridad"), ms.get("prioridad")) if x is not None), 99),
         "objetivo": " ".join(str(info.get("objetivo", "")).split()).strip('"'),
         "alcance": lista(info.get("alcance")),
         "fuera_alcance": lista(info.get("fuera_alcance")) + [
@@ -238,46 +265,55 @@ def cargar_proyecto(carpeta, eq, recursos, corte, feriados, indisp, ocup):
         "hitos": [],
     }
 
-    for h in ms.get("entregas", []) or []:
+    for h in hitos_src:
         tareas = []
         for t in h.get("tareas", []) or []:
-            estado = str(t.get("estado") or "").strip().lower()
+            est = t.get("estimacion") or {}      # formato nuevo
+            seg = t.get("seguimiento") or {}
+            wb = texto(t.get("nombre", t.get("wb"))) or "(sin nombre)"
+            estado = texto(seg.get("estado", t.get("estado"))).lower()
             if not estado:
-                sin_estado.append(str(t.get("wb")))
+                sin_estado.append(wb)
                 estado = "backlog"
             if estado not in ("finalizado", "wip", "pausado", "backlog", "cancelado"):
-                avisos.append(f"Tarea «{t.get('wb')}»: estado «{estado}» desconocido; se trata como wip.")
-            tam = str(t.get("tamaño", t.get("tamano", "")) or "").strip().upper()
+                avisos.append(f"Tarea «{wb}»: estado «{estado}» desconocido; se trata como wip.")
+            tam = texto(est.get("tamano", est.get("tamaño", t.get("tamaño", t.get("tamano"))))).upper()
             cancelada = estado == "cancelado"
-            av = 1.0 if cancelada else avance_efectivo(estado, t.get("avance"))
+            av = 1.0 if cancelada else avance_efectivo(estado, seg.get("avance", t.get("avance")))
             pts, dias = eq["puntos"].get(tam), eq["dias"].get(tam)
-            det = t.get("detalle", t.get("detalles"))
-            wb = str(t.get("wb", "(sin nombre)"))
+            det = detalle_de(t)
             if tam and tam not in eq["dias"]:
                 avisos.append(f"Tarea «{wb}»: el tamaño «{tam}» no existe en las equivalencias; se trata como sin estimar.")
             recs = []
-            for r in t.get("recursos") or []:
+            # formato nuevo: asignaciones [{persona, perfil, dedicacion}]; antiguo: recursos [{asignado, perfil, dedicación}]
+            for r in (t.get("asignaciones") or t.get("recursos") or []):
+                r = r or {}
+                quien = texto(r.get("persona", r.get("asignado")))
+                bruto = r.get("dedicacion", r.get("dedicación", 1))
                 try:
-                    ded = float(r.get("dedicación", r.get("dedicacion", 1)))
+                    ded = float(bruto)
                 except (TypeError, ValueError):
-                    ded = 1.0
-                    avisos.append(f"Tarea «{wb}»: dedicación inválida para {r.get('asignado')}; se asume 1.")
-                recs.append({"perfil": str(r.get("perfil", "") or ""), "ded": ded, "asignado": str(r.get("asignado", "") or "").strip()})
+                    ded = 1.0 if quien else 0.0
+                    if quien:
+                        avisos.append(f"Tarea «{wb}»: dedicación inválida o vacía para {quien}; se asume 1.")
+                recs.append({"perfil": texto(r.get("perfil")), "ded": ded, "asignado": quien})
             if not recs and t.get("asignado"):
                 recs = [{"perfil": "", "ded": 1.0, "asignado": a} for a in lista(t.get("asignado"))]
                 legacy.append(wb)
-            if not recs:
+            if not any(x["asignado"] for x in recs):
                 avisos.append(f"Tarea «{wb}» sin recursos asignados.")
+            inicio_t = est.get("inicio_estimado", t.get("inicio_estimado"))
             tareas.append({
                 "wb": wb, "tam": tam, "estado": estado, "av": av, "ini": None, "fin": None,
-                "cancelada": cancelada, "inicio_min": parse_fecha(t.get("inicio_estimado")),
-                "recursos": recs, "asignado": [r["asignado"] for r in recs if r["asignado"]], "incert": str(t.get("incertidumbre", "") or ""),
+                "cancelada": cancelada, "inicio_min": parse_fecha(inicio_t),
+                "recursos": recs, "asignado": [r["asignado"] for r in recs if r["asignado"]],
+                "incert": texto(est.get("incertidumbre", t.get("incertidumbre"))),
                 "pts": pts, "dias": dias,
                 "pend_pts": (pts or 0) * (1 - av), "pend_dias": (dias or 0) * (1 - av),
-                "detalle": "\n".join(det) if isinstance(det, list) else str(det or "").strip(),
+                "detalle": det,
             })
         p["hitos"].append({
-            "nombre": str(h.get("hito", "(sin nombre)")), "descripcion": str(h.get("descripcion", "")),
+            "nombre": texto(h.get("nombre", h.get("hito"))) or "(sin nombre)", "descripcion": texto(h.get("descripcion")),
             "fecha_hito": parse_fecha(h.get("fecha_comprometida")), "fecha_inicio": parse_fecha(h.get("fecha_inicio")),
             "tareas": tareas,
         })
@@ -341,6 +377,8 @@ def cargar_proyecto(carpeta, eq, recursos, corte, feriados, indisp, ocup):
         tot_ded = sum(x["ded"] for x in t["recursos"]) or 1
         for x in t["recursos"]:
             r = x["asignado"]
+            if not r:
+                continue
             c = carga.setdefault(r, {"n": 0, "pts": 0.0, "dias": 0.0})
             c["n"] += 1
             c["pts"] += t["pend_pts"] * x["ded"] / tot_ded
@@ -441,8 +479,12 @@ def av_txt(t):
 
 
 def recursos_ded_html(t, nombres):
-    return "".join(f'<abbr title="{e(nombres.get(x["asignado"], x["asignado"]))} · {e(x["perfil"] or "sin perfil")}">'
-                   f'{e(x["asignado"])} {x["ded"] * 100:.0f}%</abbr>' for x in t["recursos"]) or "—"
+    def una(x):
+        if not x["asignado"]:  # plaza sin persona: se muestra el perfil requerido
+            return f'<abbr title="Sin asignar">{e(x["perfil"] or "sin perfil")}: por asignar</abbr>'
+        return (f'<abbr title="{e(nombres.get(x["asignado"], x["asignado"]))} · {e(x["perfil"] or "sin perfil")}">'
+                f'{e(x["asignado"])} {x["ded"] * 100:.0f}%</abbr>')
+    return "".join(una(x) for x in t["recursos"]) or "—"
 
 
 def gantt(p, corte):
@@ -923,7 +965,7 @@ th:nth-child(6){width:9%}th:nth-child(7){width:10%}th:nth-child(8){width:9%}th:n
 
 def fila_usuario(a, r, feriados):
     p, h, t, x = a["p"], a["h"], a["t"], a["x"]
-    otros = ", ".join(f'{e(y["asignado"])} {y["ded"] * 100:.0f}%' for y in t["recursos"] if y["asignado"] != r) or "—"
+    otros = ", ".join(f'{e(y["asignado"])} {y["ded"] * 100:.0f}%' for y in t["recursos"] if y["asignado"] and y["asignado"] != r) or "—"
     if t["dias"] is not None:
         dur = f'<b>{e(t["tam"])}</b> · {fmt_n(t["dias"])} d<small>{fmt_n(t["pend_dias"] * x["ded"])} d-pers. pend.</small>'
     else:

@@ -1,273 +1,680 @@
 proyecto:
   nombre: Migración firmador Azul
   prioridad: 1
-  entregas:
-    - hito: PlandBlueprint Firmador
-      tareas:
-        - wb: Modelo de datos y arquitectura
-          tamaño: M
-          asignado: []
-          incertidumbre: baja
-          estado:
-          avance:
 
-        - wb: Plan detallado
-          tamaño: M
-          asignado: []
-          incertidumbre: baja
-          estado:
-          avance:
+hitos:
+  - id: H001
+    nombre: PlandBlueprint Firmador
+    descripcion: null
+    fecha_inicio: null
+    fecha_comprometida: null
 
-        - wb: UX/ UI Firmador
-          tamaño: M
-          asignado: []
-          incertidumbre: baja
-          estado:
-          avance:
+    tareas:
+      - id: H001-T01
+        nombre: Modelo de datos y arquitectura
+        descripcion: null
 
-    - hito: Integraciones Firmador
-      tareas:
-        - wb: Integración FEA Core (IDIEM Signature)
-          tamaño: S
-          asignado: []
+        estimacion:
+          tamano: M
+          esfuerzo_pd: null
           incertidumbre: baja
-          estado:
-          avance:
 
-        - wb: Plataforma Capa 2
-          tamaño: S
-          asignado: []
+        asignaciones: []
+
+        actividades: []
+
+        seguimiento:
+          estado: null
+          avance: null
+
+      - id: H001-T02
+        nombre: Plan detallado
+        descripcion: null
+
+        estimacion:
+          tamano: M
+          esfuerzo_pd: null
           incertidumbre: baja
-          estado:
-          avance:
 
-        - wb: Mensajería éxito/ fallo
-          tamaño: S
-          asignado: []
+        asignaciones: []
+
+        actividades: []
+
+        seguimiento:
+          estado: null
+          avance: null
+
+      - id: H001-T03
+        nombre: UX/ UI Firmador
+        descripcion: null
+
+        estimacion:
+          tamano: M
+          esfuerzo_pd: null
           incertidumbre: baja
-          estado:
-          avance:
 
-        - wb: Integración API Documents (end point)
-          tamaño: M
-          asignado: []
+        asignaciones: []
+
+        actividades: []
+
+        seguimiento:
+          estado: null
+          avance: null
+
+  - id: H002
+    nombre: Integraciones Firmador
+    descripcion: null
+    fecha_inicio: null
+    fecha_comprometida: null
+
+    tareas:
+      - id: H002-T01
+        nombre: Integración FEA Core (IDIEM Signature)
+        descripcion: null
+
+        estimacion:
+          tamano: S
+          esfuerzo_pd: null
           incertidumbre: baja
-          estado:
-          avance:
 
-        - wb: Integración API Core (sampling)
-          tamaño: S
-          asignado: []
+        asignaciones: []
+
+        actividades: []
+
+        seguimiento:
+          estado: null
+          avance: null
+
+      - id: H002-T02
+        nombre: Plataforma Capa 2
+        descripcion: null
+
+        estimacion:
+          tamano: S
+          esfuerzo_pd: null
           incertidumbre: baja
-          estado:
-          avance:
 
-        - wb: Integración LIMS
-          tamaño: S
-          asignado: []
+        asignaciones: []
+
+        actividades: []
+
+        seguimiento:
+          estado: null
+          avance: null
+
+      - id: H002-T03
+        nombre: Mensajería éxito/ fallo
+        descripcion: null
+
+        estimacion:
+          tamano: S
+          esfuerzo_pd: null
           incertidumbre: baja
-          estado:
-          avance:
 
-        - wb: Tareas programadas de cierre transacciones
-          tamaño: S
-          asignado: []
+        asignaciones: []
+
+        actividades: []
+
+        seguimiento:
+          estado: null
+          avance: null
+
+      - id: H002-T04
+        nombre: Integración API Documents (end point)
+        descripcion: null
+
+        estimacion:
+          tamano: M
+          esfuerzo_pd: null
           incertidumbre: baja
-          estado:
-          avance:
 
-        - wb: idiem AUTH
-          tamaño: M
-          asignado: []
+        asignaciones: []
+
+        actividades: []
+
+        seguimiento:
+          estado: null
+          avance: null
+
+      - id: H002-T05
+        nombre: Integración API Core (sampling)
+        descripcion: null
+
+        estimacion:
+          tamano: S
+          esfuerzo_pd: null
           incertidumbre: baja
-          estado:
-          avance:
 
-    - hito: Interfaz de usuario Firmador
-      tareas:
-        - wb: Bandeja de validación
-          tamaño: S
-          asignado: []
+        asignaciones: []
+
+        actividades: []
+
+        seguimiento:
+          estado: null
+          avance: null
+
+      - id: H002-T06
+        nombre: Integración LIMS
+        descripcion: null
+
+        estimacion:
+          tamano: S
+          esfuerzo_pd: null
+          incertidumbre: baja
+
+        asignaciones: []
+
+        actividades: []
+
+        seguimiento:
+          estado: null
+          avance: null
+
+      - id: H002-T07
+        nombre: Tareas programadas de cierre transacciones
+        descripcion: null
+
+        estimacion:
+          tamano: S
+          esfuerzo_pd: null
+          incertidumbre: baja
+
+        asignaciones: []
+
+        actividades: []
+
+        seguimiento:
+          estado: null
+          avance: null
+
+      - id: H002-T08
+        nombre: idiem AUTH
+        descripcion: null
+
+        estimacion:
+          tamano: M
+          esfuerzo_pd: null
+          incertidumbre: baja
+
+        asignaciones: []
+
+        actividades: []
+
+        seguimiento:
+          estado: null
+          avance: null
+
+  - id: H003
+    nombre: Interfaz de usuario Firmador
+    descripcion: null
+    fecha_inicio: null
+    fecha_comprometida: null
+
+    tareas:
+      - id: H003-T01
+        nombre: Bandeja de validación
+        descripcion: null
+
+        estimacion:
+          tamano: S
+          esfuerzo_pd: null
           incertidumbre: media
-          estado:
-          avance:
 
-        - wb: Bandeja de firma
-          tamaño: S
-          asignado: []
+        asignaciones: []
+
+        actividades: []
+
+        seguimiento:
+          estado: null
+          avance: null
+
+      - id: H003-T02
+        nombre: Bandeja de firma
+        descripcion: null
+
+        estimacion:
+          tamano: S
+          esfuerzo_pd: null
           incertidumbre: media
-          estado:
-          avance:
 
-        - wb: Visualización de documentos individual
-          tamaño: S
-          asignado: []
+        asignaciones: []
+
+        actividades: []
+
+        seguimiento:
+          estado: null
+          avance: null
+
+      - id: H003-T03
+        nombre: Visualización de documentos individual
+        descripcion: null
+
+        estimacion:
+          tamano: S
+          esfuerzo_pd: null
           incertidumbre: media
-          estado:
-          avance:
 
-        - wb: Visualización de documentos masiva
-          tamaño: S
-          asignado: []
+        asignaciones: []
+
+        actividades: []
+
+        seguimiento:
+          estado: null
+          avance: null
+
+      - id: H003-T04
+        nombre: Visualización de documentos masiva
+        descripcion: null
+
+        estimacion:
+          tamano: S
+          esfuerzo_pd: null
           incertidumbre: media
-          estado:
-          avance:
 
-        - wb: Descarga de documentos
-          tamaño: S
-          asignado: []
+        asignaciones: []
+
+        actividades: []
+
+        seguimiento:
+          estado: null
+          avance: null
+
+      - id: H003-T05
+        nombre: Descarga de documentos
+        descripcion: null
+
+        estimacion:
+          tamano: S
+          esfuerzo_pd: null
           incertidumbre: media
-          estado:
-          avance:
 
-        - wb: Filtros de búsqueda / paginación
-          tamaño: S
-          asignado: []
+        asignaciones: []
+
+        actividades: []
+
+        seguimiento:
+          estado: null
+          avance: null
+
+      - id: H003-T06
+        nombre: Filtros de búsqueda / paginación
+        descripcion: null
+
+        estimacion:
+          tamano: S
+          esfuerzo_pd: null
           incertidumbre: media
-          estado:
-          avance:
 
-    - hito: Flujo unitario Firmador
-      tareas:
-        - wb: Carga manual de documentos
-          tamaño: S
-          asignado: []
+        asignaciones: []
+
+        actividades: []
+
+        seguimiento:
+          estado: null
+          avance: null
+
+  - id: H004
+    nombre: Flujo unitario Firmador
+    descripcion: null
+    fecha_inicio: null
+    fecha_comprometida: null
+
+    tareas:
+      - id: H004-T01
+        nombre: Carga manual de documentos
+        descripcion: null
+
+        estimacion:
+          tamano: S
+          esfuerzo_pd: null
           incertidumbre: baja
-          estado:
-          avance:
 
-        - wb: Firma unitario
-          tamaño: S
-          asignado: []
+        asignaciones: []
+
+        actividades: []
+
+        seguimiento:
+          estado: null
+          avance: null
+
+      - id: H004-T02
+        nombre: Firma unitario
+        descripcion: null
+
+        estimacion:
+          tamano: S
+          esfuerzo_pd: null
           incertidumbre: baja
-          estado:
-          avance:
 
-        - wb: Rechazo unitario
-          tamaño: S
-          asignado: []
+        asignaciones: []
+
+        actividades: []
+
+        seguimiento:
+          estado: null
+          avance: null
+
+      - id: H004-T03
+        nombre: Rechazo unitario
+        descripcion: null
+
+        estimacion:
+          tamano: S
+          esfuerzo_pd: null
           incertidumbre: baja
-          estado:
-          avance:
 
-        - wb: Anulación unitaria
-          tamaño: S
-          asignado: []
+        asignaciones: []
+
+        actividades: []
+
+        seguimiento:
+          estado: null
+          avance: null
+
+      - id: H004-T04
+        nombre: Anulación unitaria
+        descripcion: null
+
+        estimacion:
+          tamano: S
+          esfuerzo_pd: null
           incertidumbre: baja
-          estado:
-          avance:
 
-        - wb: Validación unitaria
-          tamaño: S
-          asignado: []
+        asignaciones: []
+
+        actividades: []
+
+        seguimiento:
+          estado: null
+          avance: null
+
+      - id: H004-T05
+        nombre: Validación unitaria
+        descripcion: null
+
+        estimacion:
+          tamano: S
+          esfuerzo_pd: null
           incertidumbre: baja
-          estado:
-          avance:
 
-    - hito: Flujo masivo Firmador
-      tareas:
-        - wb: Firma masiva
-          tamaño: S
-          asignado: []
+        asignaciones: []
+
+        actividades: []
+
+        seguimiento:
+          estado: null
+          avance: null
+
+  - id: H005
+    nombre: Flujo masivo Firmador
+    descripcion: null
+    fecha_inicio: null
+    fecha_comprometida: null
+
+    tareas:
+      - id: H005-T01
+        nombre: Firma masiva
+        descripcion: null
+
+        estimacion:
+          tamano: S
+          esfuerzo_pd: null
           incertidumbre: baja
-          estado:
-          avance:
 
-        - wb: Rechazo masivo
-          tamaño: S
-          asignado: []
+        asignaciones: []
+
+        actividades: []
+
+        seguimiento:
+          estado: null
+          avance: null
+
+      - id: H005-T02
+        nombre: Rechazo masivo
+        descripcion: null
+
+        estimacion:
+          tamano: S
+          esfuerzo_pd: null
           incertidumbre: baja
-          estado:
-          avance:
 
-        - wb: Anular masivo
-          tamaño: S
-          asignado: []
+        asignaciones: []
+
+        actividades: []
+
+        seguimiento:
+          estado: null
+          avance: null
+
+      - id: H005-T03
+        nombre: Anular masivo
+        descripcion: null
+
+        estimacion:
+          tamano: S
+          esfuerzo_pd: null
           incertidumbre: baja
-          estado:
-          avance:
 
-        - wb: Validación masiva
-          tamaño: S
-          asignado: []
+        asignaciones: []
+
+        actividades: []
+
+        seguimiento:
+          estado: null
+          avance: null
+
+      - id: H005-T04
+        nombre: Validación masiva
+        descripcion: null
+
+        estimacion:
+          tamano: S
+          esfuerzo_pd: null
           incertidumbre: baja
-          estado:
-          avance:
 
-    - hito: Funciones adicionales Firmador
-      tareas:
-        - wb: Anular masivo modo admin
-          tamaño: S
-          asignado: []
+        asignaciones: []
+
+        actividades: []
+
+        seguimiento:
+          estado: null
+          avance: null
+
+  - id: H006
+    nombre: Funciones adicionales Firmador
+    descripcion: null
+    fecha_inicio: null
+    fecha_comprometida: null
+
+    tareas:
+      - id: H006-T01
+        nombre: Anular masivo modo admin
+        descripcion: null
+
+        estimacion:
+          tamano: S
+          esfuerzo_pd: null
           incertidumbre: media
-          estado:
-          avance:
 
-        - wb: Indicadores
-          tamaño: M
-          asignado: []
+        asignaciones: []
+
+        actividades: []
+
+        seguimiento:
+          estado: null
+          avance: null
+
+      - id: H006-T02
+        nombre: Indicadores
+        descripcion: null
+
+        estimacion:
+          tamano: M
+          esfuerzo_pd: null
           incertidumbre: baja
-          estado:
-          avance:
 
-        - wb: Reportes
-          tamaño: M
-          asignado: []
+        asignaciones: []
+
+        actividades: []
+
+        seguimiento:
+          estado: null
+          avance: null
+
+      - id: H006-T03
+        nombre: Reportes
+        descripcion: null
+
+        estimacion:
+          tamano: M
+          esfuerzo_pd: null
           incertidumbre: baja
-          estado:
-          avance:
 
-        - wb: Gestión de metadatos
-          tamaño: M
-          asignado: []
+        asignaciones: []
+
+        actividades: []
+
+        seguimiento:
+          estado: null
+          avance: null
+
+      - id: H006-T04
+        nombre: Gestión de metadatos
+        descripcion: null
+
+        estimacion:
+          tamano: M
+          esfuerzo_pd: null
           incertidumbre: baja
-          estado:
-          avance:
 
-        - wb: Integración vía WS Ares - cartas de anulación
-          tamaño: S
-          asignado: []
+        asignaciones: []
+
+        actividades: []
+
+        seguimiento:
+          estado: null
+          avance: null
+
+      - id: H006-T05
+        nombre: Integración vía WS Ares - cartas de anulación
+        descripcion: null
+
+        estimacion:
+          tamano: S
+          esfuerzo_pd: null
           incertidumbre: media
-          estado:
-          avance:
 
-        - wb: Integración con clientes (REVISAR)
-          tamaño: S
-          asignado: []
+        asignaciones: []
+
+        actividades: []
+
+        seguimiento:
+          estado: null
+          avance: null
+
+      - id: H006-T06
+        nombre: Integración con clientes
+        descripcion: null
+        notas: REVISAR
+
+        estimacion:
+          tamano: S
+          esfuerzo_pd: null
           incertidumbre: baja
-          estado:
-          avance:
 
-    - hito: Tareas background Intranet Azul
-      tareas:
-        - wb: Tareas programadas background (crones)
-          tamaño: S
-          asignado: []
+        asignaciones: []
+
+        actividades: []
+
+        seguimiento:
+          estado: null
+          avance: null
+
+  - id: H007
+    nombre: Tareas background Intranet Azul
+    descripcion: null
+    fecha_inicio: null
+    fecha_comprometida: null
+
+    tareas:
+      - id: H007-T01
+        nombre: Tareas programadas background (crones)
+        descripcion: null
+
+        estimacion:
+          tamano: S
+          esfuerzo_pd: null
           incertidumbre: baja
-          estado:
-          avance:
 
-    - hito: Servicios a clientes Intranet Azul
-      tareas:
-        - wb: API entre idiem y clientes
-          tamaño: M
-          asignado: []
+        asignaciones: []
+
+        actividades: []
+
+        seguimiento:
+          estado: null
+          avance: null
+
+  - id: H008
+    nombre: Servicios a clientes Intranet Azul
+    descripcion: null
+    fecha_inicio: null
+    fecha_comprometida: null
+
+    tareas:
+      - id: H008-T01
+        nombre: API entre idiem y clientes
+        descripcion: null
+
+        estimacion:
+          tamano: M
+          esfuerzo_pd: null
           incertidumbre: media
-          estado:
-          avance:
 
-        - wb: Plataforma AZA
-          tamaño: indef
-          asignado: []
+        asignaciones: []
+
+        actividades: []
+
+        seguimiento:
+          estado: null
+          avance: null
+
+      - id: H008-T02
+        nombre: Plataforma AZA
+        descripcion: null
+
+        estimacion:
+          tamano: null  # "indef" en el original
+          esfuerzo_pd: null
           incertidumbre: media
-          estado:
-          avance:
 
-    - hito: Rúbrica Firmador
-      tareas:
-        - wb: Posición rúbrica
-          tamaño: M
-          asignado: []
+        asignaciones: []
+
+        actividades: []
+
+        seguimiento:
+          estado: null
+          avance: null
+
+  - id: H009
+    nombre: Rúbrica Firmador
+    descripcion: null
+    fecha_inicio: null
+    fecha_comprometida: null
+
+    tareas:
+      - id: H009-T01
+        nombre: Posición rúbrica
+        descripcion: null
+
+        estimacion:
+          tamano: M
+          esfuerzo_pd: null
           incertidumbre: alta
-          estado:
-          avance:
+
+        asignaciones: []
+
+        actividades: []
+
+        seguimiento:
+          estado: null
+          avance: null

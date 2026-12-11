@@ -1,321 +1,581 @@
 # 02_milestones.yml — Hitos y tareas (fuente de verdad del avance)
-# Alimenta: alcance, qué está / qué no está, puntos, avance %, dificultad, carga por persona
-# y, con las fechas de los hitos, fin estimado, desviación y capacidad.
 #
-# Por hito:   hito, descripcion, fecha_comprometida (dd/mm/aaaa)
-# Por tarea:  wb, detalle (opcional), tamaño (XS|S|M|L|XL|XXL; vacío = sin estimar),
-#             asignado (iniciales de 02_equipo.yml), incertidumbre (baja|media|alta),
-#             estado (finalizado|wip|pausado|backlog),
-#             avance (0 a 1; si falta, generar_reporte.py asume 1 en finalizado y 0 en el resto)
-# Equivalencias tamaño → puntos/días: constantes PUNTOS y DIAS de generar_reporte.py.
+# Por hito:   id, nombre, descripcion, fecha_inicio, fecha_comprometida (aaaa-mm-dd)
+# Por tarea:  id, nombre, descripcion,
+#             estimacion   (tamano XS|S|M|L|XL|XXL, esfuerzo_pd, incertidumbre baja|media|alta),
+#             asignaciones (persona = iniciales de 02_equipo.yml, perfil, dedicacion 0 a 1),
+#             actividades  (id, nombre, estado, esfuerzo_pd),
+#             seguimiento  (estado finalizado|wip|pausado|backlog|cancelado, avance 0 a 1)
 
 proyecto:
   nombre: Mejora Continua
-  entregas:
-    - hito: Idiem Auth
-      tareas:
-        - wb: Autenticación IntraDTI
-          tamaño: M
-          recursos:
-            - perfil:
-              dedicación:
-              asignado:
-          incertidumbre: baja
-          estado:
-          avance:
+  prioridad: null
 
-    - hito: Despliegue productivo Sensores
-      tareas:
-        - wb: Backend nube
-          tamaño: M
-          recursos:
-            - perfil:
-              dedicación:
-              asignado:
-          incertidumbre: baja
-          estado:
-          avance:
+hitos:
+  - id: H001
+    nombre: Idiem Auth
+    descripcion: null
+    fecha_inicio: null
+    fecha_comprometida: null
 
-        - wb: Migración data histórica
-          tamaño: L
-          recursos:
-            - perfil:
-              dedicación:
-              asignado:
-          incertidumbre: baja
-          estado:
-          avance:
+    tareas:
+      - id: H001-T03
+        nombre: Autenticación IntraDTI
+        descripcion: null
 
-    - hito: Integraciones con clientes
-      tareas:
-        - wb: API Fenix AZA release LIMS
-          tamaño: S
-          recursos:
-            - perfil:
-              dedicación:
-              asignado:
+        estimacion:
+          tamano: M
+          esfuerzo_pd: null
           incertidumbre: baja
-          estado:
-          avance:
 
-        - wb: ARES release LIMS
-          tamaño: M
-          recursos:
-            - perfil:
-              dedicación:
-              asignado:
+        asignaciones:
+          - persona: SC
+            perfil: backend
+            dedicacion: 0.5
+            dedicacion_pd: 7.5
+
+          - persona: ACC
+            perfil: frontend
+            dedicacion: 1
+            dedicacion_pd: 15
+
+        actividades:
+          - id: H001-T03-A01
+            nombre: "Diseño funcional"
+            estado: pendiente
+
+        seguimiento:
+          estado: null
+          avance: null
+
+  - id: H002
+    nombre: Despliegue productivo Sensores
+    descripcion: null
+    fecha_inicio: null
+    fecha_comprometida: null
+
+    tareas:
+      - id: H002-T01
+        nombre: Backend nube
+        descripcion: null
+
+        estimacion:
+          tamano: M
+          esfuerzo_pd: null
           incertidumbre: baja
-          estado:
-          avance:
 
-    - hito: APIs entre aplicaciones idiem
-      tareas:
-        - wb: Migración API Facturación (ADI/ Boleta exenta)
-          tamaño: M
-          recursos:
-            - perfil:
-              dedicación:
-              asignado:
+        asignaciones: []
+
+        actividades: []
+
+        seguimiento:
+          estado: null
+          avance: null
+
+      - id: H002-T02
+        nombre: Migración data histórica
+        descripcion: null
+
+        estimacion:
+          tamano: L
+          esfuerzo_pd: null
           incertidumbre: baja
-          estado:
-          avance:
 
-        - wb: Integración Salesforce/ Timesheet
-          tamaño: M
-          recursos:
-            - perfil:
-              dedicación:
-              asignado:
+        asignaciones: []
+
+        actividades: []
+
+        seguimiento:
+          estado: null
+          avance: null
+
+  - id: H003
+    nombre: Integraciones con clientes
+    descripcion: null
+    fecha_inicio: null
+    fecha_comprometida: null
+
+    tareas:
+      - id: H003-T01
+        nombre: API Fenix AZA release LIMS
+        descripcion: null
+
+        estimacion:
+          tamano: S
+          esfuerzo_pd: null
           incertidumbre: baja
-          estado:
-          avance:
 
-    - hito: Integraciones Odoo
-      tareas:
-        - wb: API Salesforce Odoo (T:506566)
-          tamaño: indef
-          recursos:
-            - perfil:
-              dedicación:
-              asignado:
+        asignaciones: []
+
+        actividades: []
+
+        seguimiento:
+          estado: null
+          avance: null
+
+      - id: H003-T02
+        nombre: ARES release LIMS
+        descripcion: null
+
+        estimacion:
+          tamano: M
+          esfuerzo_pd: null
           incertidumbre: baja
-          estado:
-          avance:
 
-        - wb: Integración Odoo/ Emisión OC (sólo creación)
-          tamaño: M
-          recursos:
-            - perfil:
-              dedicación:
-              asignado:
+        asignaciones: []
+
+        actividades: []
+
+        seguimiento:
+          estado: null
+          avance: null
+
+  - id: H004
+    nombre: APIs entre aplicaciones idiem
+    descripcion: null
+    fecha_inicio: null
+    fecha_comprometida: null
+
+    tareas:
+      - id: H004-T01
+        nombre: "Migración API Facturación (ADI/ Boleta exenta)"
+        descripcion: null
+
+        estimacion:
+          tamano: M
+          esfuerzo_pd: null
           incertidumbre: baja
-          estado:
-          avance:
 
-        - wb: Integración Odoo / Ciclo de vida OC (completo)
-          tamaño: M
-          recursos:
-            - perfil:
-              dedicación:
-              asignado:
+        asignaciones: []
+
+        actividades: []
+
+        seguimiento:
+          estado: null
+          avance: null
+
+      - id: H004-T02
+        nombre: "Integración Salesforce/ Timesheet"
+        descripcion: null
+
+        estimacion:
+          tamano: M
+          esfuerzo_pd: null
+          incertidumbre: baja
+
+        asignaciones: []
+
+        actividades: []
+
+        seguimiento:
+          estado: null
+          avance: null
+
+  - id: H005
+    nombre: Integraciones Odoo
+    descripcion: null
+    fecha_inicio: null
+    fecha_comprometida: null
+
+    tareas:
+      - id: H005-T01
+        nombre: "API Salesforce Odoo (T:506566)"
+        descripcion: null
+
+        estimacion:
+          tamano: null # "indef" en el original
+          esfuerzo_pd: null
+          incertidumbre: baja
+
+        asignaciones: []
+
+        actividades: []
+
+        seguimiento:
+          estado: null
+          avance: null
+
+      - id: H005-T02
+        nombre: "Integración Odoo/ Emisión OC (sólo creación)"
+        descripcion: null
+
+        estimacion:
+          tamano: M
+          esfuerzo_pd: null
+          incertidumbre: baja
+
+        asignaciones: []
+
+        actividades: []
+
+        seguimiento:
+          estado: null
+          avance: null
+
+      - id: H005-T03
+        nombre: "Integración Odoo / Ciclo de vida OC (completo)"
+        descripcion: null
+
+        estimacion:
+          tamano: M
+          esfuerzo_pd: null
           incertidumbre: media
-          estado:
-          avance:
 
-        - wb: Intregración Odoo/ CC idiem
-          tamaño: M
-          recursos:
-            - perfil:
-              dedicación:
-              asignado:
+        asignaciones: []
+
+        actividades: []
+
+        seguimiento:
+          estado: null
+          avance: null
+
+      - id: H005-T04
+        nombre: "Intregración Odoo/ CC idiem"
+        descripcion: null
+
+        estimacion:
+          tamano: M
+          esfuerzo_pd: null
           incertidumbre: media
-          estado:
-          avance:
 
-        - wb: Sincronización de cuentas contables Odoo
-          tamaño: indef
-          recursos:
-            - perfil:
-              dedicación:
-              asignado:
+        asignaciones: []
+
+        actividades: []
+
+        seguimiento:
+          estado: null
+          avance: null
+
+      - id: H005-T05
+        nombre: Sincronización de cuentas contables Odoo
+        descripcion: null
+
+        estimacion:
+          tamano: null # "indef" en el original
+          esfuerzo_pd: null
           incertidumbre: media
-          estado:
-          avance:
 
-        - wb: Integración Odoo / SOL (T:780447)
-          tamaño: S
-          recursos:
-            - perfil:
-              dedicación:
-              asignado:
+        asignaciones: []
+
+        actividades: []
+
+        seguimiento:
+          estado: null
+          avance: null
+
+      - id: H005-T06
+        nombre: "Integración Odoo / SOL (T:780447)"
+        descripcion: null
+
+        estimacion:
+          tamano: S
+          esfuerzo_pd: null
           incertidumbre: baja
-          estado:
-          avance:
 
-    - hito: Upgrade frameworks
-      tareas:
-        - wb: Upgrade Boleta Digital
-          tamaño: L
-          recursos:
-            - perfil:
-              dedicación:
-              asignado:
+        asignaciones: []
+
+        actividades: []
+
+        seguimiento:
+          estado: null
+          avance: null
+
+  - id: H006
+    nombre: Upgrade frameworks
+    descripcion: null
+    fecha_inicio: null
+    fecha_comprometida: null
+
+    tareas:
+      - id: H006-T01
+        nombre: Upgrade Boleta Digital
+        descripcion: null
+
+        estimacion:
+          tamano: L
+          esfuerzo_pd: null
           incertidumbre: media
-          estado:
-          avance:
 
-        - wb: Upgrade API Core (v20- LTS)
-          tamaño: M
-          recursos:
-            - perfil:
-              dedicación:
-              asignado:
+        asignaciones: []
+
+        actividades: []
+
+        seguimiento:
+          estado: null
+          avance: null
+
+      - id: H006-T02
+        nombre: "Upgrade API Core (v20- LTS)"
+        descripcion: null
+
+        estimacion:
+          tamano: M
+          esfuerzo_pd: null
           incertidumbre: baja
-          estado:
-          avance:
 
-        - wb: Upgrade SOL
-          tamaño: L
-          recursos:
-            - perfil:
-              dedicación:
-              asignado:
+        asignaciones: []
+
+        actividades: []
+
+        seguimiento:
+          estado: null
+          avance: null
+
+      - id: H006-T03
+        nombre: Upgrade SOL
+        descripcion: null
+
+        estimacion:
+          tamano: L
+          esfuerzo_pd: null
           incertidumbre: baja
-          estado:
-          avance:
 
-        - wb: Upgrade SOL App
-          tamaño: L
-          recursos:
-            - perfil:
-              dedicación:
-              asignado:
+        asignaciones: []
+
+        actividades: []
+
+        seguimiento:
+          estado: null
+          avance: null
+
+      - id: H006-T04
+        nombre: Upgrade SOL App
+        descripcion: null
+
+        estimacion:
+          tamano: L
+          esfuerzo_pd: null
           incertidumbre: baja
-          estado:
-          avance:
 
-        - wb: Upgrade SOL API / SOL CORE
-          tamaño: L
-          recursos:
-            - perfil:
-              dedicación:
-              asignado:
+        asignaciones: []
+
+        actividades: []
+
+        seguimiento:
+          estado: null
+          avance: null
+
+      - id: H006-T05
+        nombre: "Upgrade SOL API / SOL CORE"
+        descripcion: null
+
+        estimacion:
+          tamano: L
+          esfuerzo_pd: null
           incertidumbre: baja
-          estado:
-          avance:
 
-        - wb: Upgrade IntraDTI
-          tamaño: L
-          recursos:
-            - perfil:
-              dedicación:
-              asignado:
+        asignaciones: []
+
+        actividades: []
+
+        seguimiento:
+          estado: null
+          avance: null
+
+      - id: H006-T06
+        nombre: Upgrade IntraDTI
+        descripcion: null
+
+        estimacion:
+          tamano: L
+          esfuerzo_pd: null
           incertidumbre: baja
-          estado:
-          avance:
 
-        - wb: Upgrade Mi Idiem
-          tamaño: M
-          recursos:
-            - perfil:
-              dedicación:
-              asignado:
+        asignaciones: []
+
+        actividades: []
+
+        seguimiento:
+          estado: null
+          avance: null
+
+      - id: H006-T07
+        nombre: Upgrade Mi Idiem
+        descripcion: null
+
+        estimacion:
+          tamano: M
+          esfuerzo_pd: null
           incertidumbre: baja
-          estado:
-          avance:
 
-        - wb: Upgrade idiem.cl
-          tamaño: M
-          recursos:
-            - perfil:
-              dedicación:
-              asignado:
+        asignaciones: []
+
+        actividades: []
+
+        seguimiento:
+          estado: null
+          avance: null
+
+      - id: H006-T08
+        nombre: Upgrade idiem.cl
+        descripcion: null
+
+        estimacion:
+          tamano: M
+          esfuerzo_pd: null
           incertidumbre: baja
-          estado:
-          avance:
 
-    - hito: Tickets e issues correctivos
-      tareas:
-        - wb: Tickets e issues Boleta Digital
-          tamaño: S
-          recursos:
-            - perfil:
-              dedicación:
-              asignado:
+        asignaciones: []
+
+        actividades: []
+
+        seguimiento:
+          estado: null
+          avance: null
+
+  - id: H007
+    nombre: Tickets e issues correctivos
+    descripcion: null
+    fecha_inicio: null
+    fecha_comprometida: null
+
+    tareas:
+      - id: H007-T01
+        nombre: Tickets e issues Boleta Digital
+        descripcion: null
+
+        estimacion:
+          tamano: S
+          esfuerzo_pd: null
           incertidumbre: media
-          estado:
-          avance:
 
-        - wb: Tickets e issues Intranet Azul
-          tamaño: M
-          recursos:
-            - perfil:
-              dedicación:
-              asignado:
+        asignaciones: []
+
+        actividades: []
+
+        seguimiento:
+          estado: null
+          avance: null
+
+      - id: H007-T02
+        nombre: Tickets e issues Intranet Azul
+        descripcion: null
+
+        estimacion:
+          tamano: M
+          esfuerzo_pd: null
           incertidumbre: media
-          estado:
-          avance:
 
-        - wb: Tickets e issues IntranetDTI
-          tamaño: M
-          recursos:
-            - perfil:
-              dedicación:
-              asignado:
+        asignaciones: []
+
+        actividades: []
+
+        seguimiento:
+          estado: null
+          avance: null
+
+      - id: H007-T03
+        nombre: Tickets e issues IntranetDTI
+        descripcion: null
+
+        estimacion:
+          tamano: M
+          esfuerzo_pd: null
           incertidumbre: alta
-          estado:
-          avance:
 
-        - wb: Tickets e issues SOL
-          tamaño: M
-          recursos:
-            - perfil:
-              dedicación:
-              asignado:
+        asignaciones: []
+
+        actividades: []
+
+        seguimiento:
+          estado: null
+          avance: null
+
+      - id: H007-T04
+        nombre: Tickets e issues SOL
+        descripcion: null
+
+        estimacion:
+          tamano: M
+          esfuerzo_pd: null
           incertidumbre: media
-          estado:
-          avance:
 
-        - wb: Tickets e issues Plataforma de clientes
-          tamaño: M
-          recursos:
-            - perfil:
-              dedicación:
-              asignado:
+        asignaciones: []
+
+        actividades: []
+
+        seguimiento:
+          estado: null
+          avance: null
+
+      - id: H007-T05
+        nombre: Tickets e issues Plataforma de clientes
+        descripcion: null
+
+        estimacion:
+          tamano: M
+          esfuerzo_pd: null
           incertidumbre: baja
-          estado:
-          avance:
 
-    - hito: Mejoras técnicas IntraDTI
-      tareas:
-    - hito: Mejoras técnicas SOL
-      tareas:
-        - wb: Reemplazo "obra" por "oportunidad"
-          tamaño: S
-          recursos:
-            - perfil:
-              dedicación:
-              asignado:
-          incertidumbre: media
-          estado:
-          avance:
+        asignaciones: []
 
-        - wb: Logs de registro de transacciones SOL
-          tamaño: M
-          recursos:
-            - perfil:
-              dedicación:
-              asignado:
-          incertidumbre: media
-          estado:
-          avance:
+        actividades: []
 
-        - wb: Solución SOL APP borrado de BD
-          tamaño: M
-          recursos:
-            - perfil:
-              dedicación:
-              asignado:
+        seguimiento:
+          estado: null
+          avance: null
+
+  - id: H008
+    nombre: Mejoras técnicas IntraDTI
+    descripcion: null
+    fecha_inicio: null
+    fecha_comprometida: null
+
+    tareas: []
+  - id: H009
+    nombre: Mejoras técnicas SOL
+    descripcion: null
+    fecha_inicio: null
+    fecha_comprometida: null
+
+    tareas:
+      - id: H009-T01
+        nombre: 'Reemplazo "obra" por "oportunidad"'
+        descripcion: null
+
+        estimacion:
+          tamano: S
+          esfuerzo_pd: null
           incertidumbre: media
-          estado:
-          avance:
+
+        asignaciones: []
+
+        actividades: []
+
+        seguimiento:
+          estado: null
+          avance: null
+
+      - id: H009-T02
+        nombre: Logs de registro de transacciones SOL
+        descripcion: null
+
+        estimacion:
+          tamano: M
+          esfuerzo_pd: null
+          incertidumbre: media
+
+        asignaciones: []
+
+        actividades: []
+
+        seguimiento:
+          estado: null
+          avance: null
+
+      - id: H009-T03
+        nombre: Solución SOL APP borrado de BD
+        descripcion: null
+
+        estimacion:
+          tamano: M
+          esfuerzo_pd: null
+          incertidumbre: media
+
+        asignaciones: []
+
+        actividades: []
+
+        seguimiento:
+          estado: null
+          avance: null

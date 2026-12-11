@@ -4,7 +4,7 @@
 Uso:
     python yml_a_md.py 03_milestones.yml                  # genera 03_milestones.md
     python yml_a_md.py entrada.yml salida.md              # nombre de salida propio
-    python yml_a_md.py entrada.yml --corte 27/11/2026     # fecha desde la que se proyecta
+    python yml_a_md.py entrada.yml --corte 27-11-2026     # fecha desde la que se proyecta
     python yml_a_md.py entrada.yml --gantt                # agrega un diagrama Gantt (Mermaid)
  
 Proyección de plazos (sección "Proyección de plazos"):

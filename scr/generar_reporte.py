@@ -8,7 +8,7 @@ Uso:
     python generar_reporte.py --dir ./proyecto      # carpeta con los YML
     python generar_reporte.py --salida reporte.md   # nombre del .md de salida
     python generar_reporte.py --pptx                # además convierte a .pptx con marp-cli
-    python generar_reporte.py --fecha 30/11/2026    # fecha manual (por defecto, hoy)
+    python generar_reporte.py --fecha 30-11-2026    # fecha manual (por defecto, hoy)
 
 Requisitos: Python 3.8+, PyYAML (pip install pyyaml).
 Para --pptx: marp-cli (npm i -g @marp-team/marp-cli) o npx disponible.

@@ -33,4 +33,4 @@ proyecto:
 
   # Opcionales: solo para forzar un valor distinto del calculado
   # estado: en_riesgo          # en_curso | en_riesgo | bloqueado | no_iniciado  (🟢 🟡 🔴 ⚪)
-  # fin_estimado: 31/03/2027   # dd/mm/aaaa
+  # fin_estimado: 31-03-2027   # dd/mm/aaaa

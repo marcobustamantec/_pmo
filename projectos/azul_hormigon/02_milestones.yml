@@ -1,214 +1,423 @@
 proyecto:
   nombre: Migración Hormigones Intranet Azul
   prioridad: 1
-  entregas:
-    - hito: Prueba de concepto muestreo
-      descripcion: "Prueba conceptual del flujo proceso de muestreo, incluyendo validaciones funcionales de la aplicación"
-      fecha_comprometida: 29/01/2027
-      tareas:
-        - wb: Mejoras formulario dinámico web/app
-          tamaño: L
-          recursos:
-            - perfil: backend
-              dedicación: 1
-              asignado: CG
+
+hitos:
+  - id: H001
+    nombre: Prueba de concepto muestreo
+    descripcion: >
+      Prueba conceptual del flujo proceso de muestreo, incluyendo validaciones funcionales de la aplicación
+
+    fecha_inicio: null
+    fecha_comprometida: 2027-01-29
+
+    tareas:
+      - id: H001-T01
+        nombre: "Mejoras formulario dinámico web/app"
+        descripcion: null
+
+        estimacion:
+          tamano: L
+          esfuerzo_pd: null
           incertidumbre: alta
+
+        asignaciones:
+          - persona: CG
+            perfil: backend
+            dedicacion: 1
+
+        actividades: []
+
+        seguimiento:
           estado: finalizado
           avance: 1
 
-        - wb: Implementación tipo de servicio hormigones
-          tamaño: S
-          recursos:
-            - perfil: funcional
-              dedicación: 1
-              asignado: CG
+      - id: H001-T02
+        nombre: Implementación tipo de servicio hormigones
+        descripcion: null
+
+        estimacion:
+          tamano: S
+          esfuerzo_pd: null
           incertidumbre: media
+
+        asignaciones:
+          - persona: CG
+            perfil: funcional
+            dedicacion: 1
+
+        actividades: []
+
+        seguimiento:
           estado: backlog
           avance: 0
 
-        - wb: Nuevas funcionalidades formularios dinámico web/app
-          tamaño: L
-          recursos:
-            - perfil: fullstack
-              dedicación: 1
-              asignado: CG
+      - id: H001-T03
+        nombre: "Nuevas funcionalidades formularios dinámico web/app"
+        descripcion: null
+
+        estimacion:
+          tamano: L
+          esfuerzo_pd: null
           incertidumbre: alta
+
+        asignaciones:
+          - persona: CG
+            perfil: fullstack
+            dedicacion: 1
+
+        actividades: []
+
+        seguimiento:
           estado: wip
           avance: 0.5
 
-        - wb: Implementar en app soporte caché offline de listados de datos
-          tamaño: M
-          recursos:
-            - perfil: fullstack
-              dedicación: 1
-              asignado: CG
+      - id: H001-T04
+        nombre: Implementar en app soporte caché offline de listados de datos
+        descripcion: null
+
+        estimacion:
+          tamano: M
+          esfuerzo_pd: null
           incertidumbre: media
+
+        asignaciones:
+          - persona: CG
+            perfil: fullstack
+            dedicacion: 1
+
+        actividades: []
+
+        seguimiento:
           estado: wip
           avance: 0.25
 
-    - hito: Operación base muestreo
-      descripcion: "Ciclo completo del proceso de muestreo, incluyendo aplicaciones satélites"
-      fecha_comprometida: 12/03/2027
-      tareas:
-        - wb: Ajustes/recrear el mantenedor de plantas
-          tamaño: M
-          recursos:
-            - perfil: fullstack
-              dedicación: 1
-              asignado: CG
+  - id: H002
+    nombre: Operación base muestreo
+    descripcion: >
+      Ciclo completo del proceso de muestreo, incluyendo aplicaciones satélites
+
+    fecha_inicio: null
+    fecha_comprometida: 2027-03-12
+
+    tareas:
+      - id: H002-T01
+        nombre: "Ajustes/recrear el mantenedor de plantas"
+        descripcion: null
+
+        estimacion:
+          tamano: M
+          esfuerzo_pd: null
           incertidumbre: alta
+
+        asignaciones:
+          - persona: CG
+            perfil: fullstack
+            dedicacion: 1
+
+        actividades: []
+
+        seguimiento:
           estado: backlog
           avance: 0
 
-        - wb: Integración de guías de despacho
-          tamaño: M
-          detalles:
-            - Integración para capturar data del cliente
-            - (empezada) Controles especiales para el formulario que lee guía en la boleta
-          recursos:
-            - perfil: fullstack
-              dedicación: 1
-              asignado: CG
+      - id: H002-T02
+        nombre: Integración de guías de despacho
+        descripcion: null
+
+        estimacion:
+          tamano: M
+          esfuerzo_pd: null
           incertidumbre: alta
+
+        asignaciones:
+          - persona: CG
+            perfil: fullstack
+            dedicacion: 1
+
+        actividades:
+          - id: H002-T02-A01
+            nombre: Integración para capturar data del cliente
+            estado: pendiente
+            esfuerzo_pd: null
+
+          - id: H002-T02-A02
+            nombre: Controles especiales para el formulario que lee guía en la boleta
+            estado: wip
+            esfuerzo_pd: null
+
+        seguimiento:
           estado: pausado
           avance: 0.25
 
-        - wb: Incorporación del estado "Pérdida por Laboratorio”
-          tamaño: M
-          recursos:
-            - perfil: fullstack
-              dedicación: 1
-              asignado: CG
+      - id: H002-T03
+        nombre: "Incorporación del estado “Pérdida por Laboratorio”"
+        descripcion: null
+
+        estimacion:
+          tamano: M
+          esfuerzo_pd: null
           incertidumbre: alta
+
+        asignaciones:
+          - persona: CG
+            perfil: fullstack
+            dedicacion: 1
+
+        actividades: []
+
+        seguimiento:
           estado: backlog
           avance: 0
 
-        - wb: Actualización de ID obras de hormigones por convivencia con sol
-          tamaño: S
-          recursos:
-            - perfil: fullstack
-              dedicación: 1
-              asignado: EM
+      - id: H002-T04
+        nombre: Actualización de ID obras de hormigones por convivencia con sol
+        descripcion: null
+
+        estimacion:
+          tamano: S
+          esfuerzo_pd: null
           incertidumbre: alta
+
+        asignaciones:
+          - persona: EM
+            perfil: fullstack
+            dedicacion: 1
+
+        actividades: []
+
+        seguimiento:
           estado: backlog
           avance: 0
 
-    - hito: Ciclo completo muestreo (retiros)
-      descripcion: "Ciclo completo del proceso de muestreo y retiro"
-      fecha_inicio: 01/12/2026
-      fecha_comprometida: 30/04/2027
-      tareas:
-        - wb: Implementar nuevo proceso de retiro
-          tamaño: XL
-          recursos:
-            - perfil: fullstack
-              dedicación: 1
-              asignado: RS
+  - id: H003
+    nombre: "Ciclo completo muestreo (retiros)"
+    descripcion: >
+      Ciclo completo del proceso de muestreo y retiro
+
+    fecha_inicio: 2026-12-01
+    fecha_comprometida: 2027-04-30
+
+    tareas:
+      - id: H003-T01
+        nombre: Implementar nuevo proceso de retiro
+        descripcion: null
+
+        estimacion:
+          tamano: XL
+          esfuerzo_pd: null
           incertidumbre: alta
+
+        asignaciones:
+          - persona: RS
+            perfil: fullstack
+            dedicacion: 1
+
+        actividades: []
+
+        seguimiento:
           estado: wip
           avance: 0.2
 
-        - wb: Migración APP retiro
-          tamaño: L
-          inicio_estimado: 15/02/2027
-          recursos:
-            - perfil: fullstack
-              dedicación: 1
-              asignado: RS
-            - perfil: fullstack
-              dedicación: 1
-              asignado: CG
+      - id: H003-T02
+        nombre: Migración APP retiro
+        descripcion: null
+
+        estimacion:
+          tamano: L
+          esfuerzo_pd: null
+          inicio_estimado: 2027-02-15
           incertidumbre: alta
+
+        asignaciones:
+          - persona: RS
+            perfil: fullstack
+            dedicacion: 1
+
+          - persona: CG
+            perfil: fullstack
+            dedicacion: 1
+
+        actividades: []
+
+        seguimiento:
           estado: backlog
           avance: 0
 
-    - hito: Integraciones muestreo
-      descripcion: "Operación de muestreo integrado con aplicaciones operacionales"
-      fecha_inicio: 04/01/2027
-      fecha_comprometida: 26/02/2027
+  - id: H004
+    nombre: Integraciones muestreo
+    descripcion: >
+      Operación de muestreo integrado con aplicaciones operacionales
 
-      tareas:
-        - wb: Ajustar/recrear integración ondemand de clientes
-          tamaño: S
-          recursos:
-            - perfil: integraciones
-              dedicación: 0.25
-              asignado: EM
+    fecha_inicio: 2027-01-04
+    fecha_comprometida: 2027-02-26
+
+    tareas:
+      - id: H004-T01
+        nombre: "Ajustar/recrear integración ondemand de clientes"
+        descripcion: null
+
+        estimacion:
+          tamano: S
+          esfuerzo_pd: null
           incertidumbre: alta
+
+        asignaciones:
+          - persona: EM
+            perfil: integraciones
+            dedicacion: 0.25
+
+        actividades: []
+
+        seguimiento:
           estado: backlog
           avance: 0
 
-        - wb: Ajustar/recrear integración FTP a clientes
-          tamaño: S
-          recursos:
-            - perfil: integraciones
-              dedicación: 0.25
-              asignado: EM
+      - id: H004-T02
+        nombre: "Ajustar/recrear integración FTP a clientes"
+        descripcion: null
+
+        estimacion:
+          tamano: S
+          esfuerzo_pd: null
           incertidumbre: alta
+
+        asignaciones:
+          - persona: EM
+            perfil: integraciones
+            dedicacion: 0.25
+
+        actividades: []
+
+        seguimiento:
           estado: cancelado
           avance: 0
 
-        - wb: Evaluación/implementación mantención muestras antiguas
-          tamaño: S
-          recursos:
-            - perfil: integraciones
-              dedicación: 0.25
-              asignado: EM
+      - id: H004-T03
+        nombre: "Evaluación/implementación mantención muestras antiguas"
+        descripcion: null
+
+        estimacion:
+          tamano: S
+          esfuerzo_pd: null
           incertidumbre: baja
+
+        asignaciones:
+          - persona: EM
+            perfil: integraciones
+            dedicacion: 0.25
+
+        actividades: []
+
+        seguimiento:
           estado: finalizado
           avance: 1
 
-        - wb: Configuración de integración de hormigones a LIMS
-          tamaño: S
-          recursos:
-            - perfil: backend
-              dedicación: 0.25
-              asignado: CG
+      - id: H004-T04
+        nombre: Configuración de integración de hormigones a LIMS
+        descripcion: null
+
+        estimacion:
+          tamano: S
+          esfuerzo_pd: null
           incertidumbre: baja
+
+        asignaciones:
+          - persona: CG
+            perfil: backend
+            dedicacion: 0.25
+
+        actividades: []
+
+        seguimiento:
           estado: backlog
           avance: 0
 
-    - hito: Mejora evolutiva muestreo
-      descripcion: "Ciclo completo del proceso de muestreo y retiro"
-      fecha_inicio: 03/05/2027
-      fecha_comprometida: 02/06/2027
-      tareas:
-        - wb: Creación monitor de frecuencias
-          tamaño: L
-          recursos:
-            - perfil: fullstack
-              dedicación: 1
-              asignado: CG
+  - id: H005
+    nombre: Mejora evolutiva muestreo
+    descripcion: >
+      Ciclo completo del proceso de muestreo y retiro
+
+    fecha_inicio: 2027-05-03
+    fecha_comprometida: 2027-06-02
+
+    tareas:
+      - id: H005-T01
+        nombre: Creación monitor de frecuencias
+        descripcion: null
+
+        estimacion:
+          tamano: L
+          esfuerzo_pd: null
           incertidumbre: alta
+
+        asignaciones:
+          - persona: CG
+            perfil: fullstack
+            dedicacion: 1
+
+        actividades: []
+
+        seguimiento:
           estado: backlog
           avance: 0
 
-        - wb: Migración de información base de mantenedores
-          tamaño: S
-          recursos:
-            - perfil: fullstack
-              dedicación: 1
-              asignado: RS
-          incertidumbre: alta
-          estado:
-          avance:
+      - id: H005-T02
+        nombre: Migración de información base de mantenedores
+        descripcion: null
 
-        - wb: Generación número de control de obra
-          tamaño: M
-          recursos:
-            - perfil: fullstack
-              dedicación: 1
-              asignado: RS
+        estimacion:
+          tamano: S
+          esfuerzo_pd: null
           incertidumbre: alta
-          estado:
-          avance:
 
-        - wb: Carga masiva de programación
-          tamaño: M
-          recursos:
-            - perfil: fullstack
-              dedicación: 1
-              asignado: CG
+        asignaciones:
+          - persona: RS
+            perfil: fullstack
+            dedicacion: 1
+
+        actividades: []
+
+        seguimiento:
+          estado: null
+          avance: null
+
+      - id: H005-T03
+        nombre: Generación número de control de obra
+        descripcion: null
+
+        estimacion:
+          tamano: M
+          esfuerzo_pd: null
           incertidumbre: alta
-          estado:
-          avance:
+
+        asignaciones:
+          - persona: RS
+            perfil: fullstack
+            dedicacion: 1
+
+        actividades: []
+
+        seguimiento:
+          estado: null
+          avance: null
+
+      - id: H005-T04
+        nombre: Carga masiva de programación
+        descripcion: null
+
+        estimacion:
+          tamano: M
+          esfuerzo_pd: null
+          incertidumbre: alta
+
+        asignaciones:
+          - persona: CG
+            perfil: fullstack
+            dedicacion: 1
+
+        actividades: []
+
+        seguimiento:
+          estado: null
+          avance: null
